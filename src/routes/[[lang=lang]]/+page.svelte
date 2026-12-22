@@ -7,10 +7,10 @@
 	import HowItWorks from '#lib/components/homepage/HowItWorks.svelte';
 	import Principles from '#lib/components/homepage/Principles.svelte';
 	import QuickStart from '#lib/components/homepage/QuickStart.svelte';
-	import { site } from '#lib/data/site';
+	import { i18n } from '#lib/i18n';
 </script>
 
-<Seo title={site.title} description={site.description} />
+<Seo title={i18n.messages.site.title} description={i18n.messages.site.description} />
 
 <Hero />
 <HowItWorks />

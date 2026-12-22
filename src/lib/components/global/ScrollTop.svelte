@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { i18n } from '#lib/i18n';
 	import Icon from './Icon.svelte';
 
 	let scrollY = $state(0);
@@ -16,7 +17,7 @@
 
 <svelte:window bind:scrollY bind:innerHeight={viewportHeight} />
 
-<button class="scroll-top" type="button" aria-label="Scroll to top" data-visible={visible} onclick={toTop}>
+<button class="scroll-top" type="button" aria-label={i18n.messages.scrollTop} data-visible={visible} onclick={toTop}>
 	<Icon name="arrow-up" size={20} />
 </button>
 

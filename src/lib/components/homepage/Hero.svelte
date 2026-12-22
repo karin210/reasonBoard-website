@@ -1,36 +1,36 @@
 <script lang="ts">
 	import Icon from '#lib/components/global/Icon.svelte';
+	import { i18n } from '#lib/i18n';
 	import DecisionDemo from './DecisionDemo.svelte';
+
+	const t = $derived(i18n.messages.hero);
 </script>
 
 <section class="hero">
 	<div class="container hero-grid">
 		<div class="hero-copy">
-			<h1><span>See every option.</span> <strong>Choose the path.</strong></h1>
+			<h1><span>{t.title}</span> <strong>{t.titleStrong}</strong></h1>
 			<p class="hero-lede">
-				reasonBoard is an MCP server for coding agents. Ask yours “X or Y?” and it models the
-				decision as a page in your browser: the options, their trade-offs, a weighted comparison and
-				what each one changes in your architecture. You choose, and the agent carries on.
+				{t.lede}
 			</p>
 			<div class="hero-actions">
 				<a class="btn btn-primary" href="#quick-start">
-					Install reasonBoard
+					{t.install}
 					<Icon name="arrow-right" size={18} />
 				</a>
-				<a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+				<a class="btn btn-secondary" href="#how-it-works">{t.how}</a>
 			</div>
 			<ul class="hero-facts">
-				<li><Icon name="shield" size={16} /> Runs locally on 127.0.0.1</li>
-				<li><Icon name="lock" size={16} /> Decisions stay in memory</li>
-				<li><Icon name="cursor" size={16} /> Only you decide</li>
+				<li><Icon name="shield" size={16} /> {t.facts.local}</li>
+				<li><Icon name="lock" size={16} /> {t.facts.memory}</li>
+				<li><Icon name="cursor" size={16} /> {t.facts.you}</li>
 			</ul>
 		</div>
 
 		<div class="hero-demo" id="demo">
 			<DecisionDemo />
 			<p class="demo-caption">
-				A working demo, simplified. The real page adds the comparison, diagrams, deep dives and
-				discussion.
+				{t.demoCaption}
 			</p>
 		</div>
 	</div>

@@ -2,32 +2,26 @@
 	import { page } from '$app/state';
 	import Icon from '#lib/components/global/Icon.svelte';
 	import Seo from '#lib/components/global/Seo.svelte';
+	import { i18n } from '#lib/i18n';
 
-	const isNotFound = $derived(page.status === 404);
-	const title = $derived(isNotFound ? 'Page not found | reasonBoard' : 'Something went wrong | reasonBoard');
-	const description = $derived(
-		isNotFound
-			? 'This page does not exist. Go back to the reasonBoard homepage to see how the local MCP decision page works.'
-			: 'reasonBoard could not load this page. Go back to the homepage or the quick start.'
-	);
+	const t = $derived(i18n.messages.error);
+	const copy = $derived(page.status === 404 ? t.notFound : t.generic);
 </script>
 
-<Seo {title} {description} path={page.url.pathname} noindex />
+<Seo title={`${copy.title} | reasonBoard`} description={copy.description} noindex />
 
 <section class="section error-section">
 	<div class="container error-inner">
-		<h1>{isNotFound ? 'Page not found' : 'Something went wrong'}</h1>
+		<h1>{copy.title}</h1>
 		<p class="lede">
-			{isNotFound
-				? 'The link may be old, or the page may have moved. The homepage has everything about reasonBoard.'
-				: 'Try again from the homepage. If the problem continues, the site may be rebuilding.'}
+			{copy.lede}
 		</p>
 		<div class="error-actions">
-			<a class="btn btn-primary" href="/">
-				Back to reasonBoard
+			<a class="btn btn-primary" href={i18n.href('/')}>
+				{t.back}
 				<Icon name="arrow-right" size={18} />
 			</a>
-			<a class="btn btn-secondary" href="/#quick-start">Quick start</a>
+			<a class="btn btn-secondary" href={i18n.href('/#quick-start')}>{t.quickStart}</a>
 		</div>
 	</div>
 </section>

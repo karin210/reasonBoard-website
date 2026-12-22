@@ -1,8 +1,12 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import Logo from '#lib/components/global/Logo.svelte';
-	import { demoDecision } from '#lib/data/demo';
+	import { demoDecisions } from '#lib/data/demo';
+	import { i18n } from '#lib/i18n';
 	import { fitPercent, levelTone, reversibilityTone } from '#lib/utils/decision';
+
+	const t = $derived(i18n.messages.demo);
+	const demoDecision = $derived(demoDecisions[i18n.locale]);
 
 	let selected = $state<string | null>(null);
 	let decided = $state<string | null>(null);
@@ -34,52 +38,52 @@
 	}
 </script>
 
-<section class="demo-window" aria-label="Interactive demo of the reasonBoard decision page">
+<section class="demo-window" aria-label={t.label}>
 	<div class="demo-chrome" aria-hidden="true">
 		<span class="demo-dots"><span></span><span></span><span></span></span>
 		<span class="demo-url">127.0.0.1/d/7f3a…</span>
-		<span class="demo-local">Local</span>
+		<span class="demo-local">{t.local}</span>
 	</div>
 
 	<div class="demo-topbar">
 		<span class="demo-brand"><Logo size={22} /> <span class="wordmark"><strong>reason</strong>Board</span></span>
-		<span class="demo-status"><span class="demo-status-dot"></span>Agent waiting for you</span>
+		<span class="demo-status"><span class="demo-status-dot"></span>{t.status}</span>
 	</div>
 
 	<div class="demo-body" bind:this={demoEl}>
 		<div class="demo-intro">
-			<p class="eyebrow">Decision needed</p>
+			<p class="eyebrow">{t.eyebrow}</p>
 			<h2 class="demo-title">{demoDecision.title}</h2>
 			<p class="demo-context">{demoDecision.context}</p>
 		</div>
 
-		<aside class="demo-rec" aria-label="Agent recommendation">
-			<p class="demo-rec-label">Agent recommends</p>
+		<aside class="demo-rec" aria-label={t.recommendationLabel}>
+			<p class="demo-rec-label">{t.recommends}</p>
 			<p class="demo-rec-choice">{recommendedOption?.name ?? ''}</p>
 			<p class="demo-rec-why">{demoDecision.recommendation.rationale}</p>
 		</aside>
 
 		<fieldset class="demo-options" disabled={decided !== null}>
-			<legend class="visually-hidden">Choose an option</legend>
+			<legend class="visually-hidden">{t.choose}</legend>
 			{#each demoDecision.options as option (option.id)}
 				<label class="demo-card {selected === option.id ? 'is-selected' : ''}">
 					<input type="radio" name="demo-option" value={option.id} bind:group={selected} />
 					<span class="demo-card-head">
 						<span class="demo-card-name">{option.name}</span>
 						{#if option.id === demoDecision.recommendation.optionId}
-							<span class="tag">Recommended</span>
+							<span class="tag">{t.recommended}</span>
 						{/if}
 					</span>
 					<span class="demo-card-summary">{option.summary}</span>
 					<span class="demo-badges">
-						<span class="badge badge-{levelTone(option.effort)}">Effort {option.effort}</span>
-						<span class="badge badge-{levelTone(option.risk)}">Risk {option.risk}</span>
+						<span class="badge badge-{levelTone(option.effort)}">{t.effort} {t.levels[option.effort]}</span>
+						<span class="badge badge-{levelTone(option.risk)}">{t.risk} {t.levels[option.risk]}</span>
 						<span class="badge badge-{reversibilityTone(option.reversibility)}">
-							Reversible {option.reversibility}
+							{t.reversible} {t.reversibility[option.reversibility]}
 						</span>
 					</span>
 					<span class="demo-fit">
-						<span>Weighted fit</span>
+						<span>{t.fit}</span>
 						<strong>{fitPercent(option, demoDecision.criteria)}%</strong>
 					</span>
 				</label>
@@ -90,19 +94,19 @@
 			{#if decidedOption}
 				<div class="demo-result" bind:this={resultEl} tabindex="-1" role="status">
 					<div class="demo-result-head">
-						<span class="demo-result-title">Decision sent to the agent</span>
-						<button class="demo-reset" type="button" onclick={reset}>Try again</button>
+						<span class="demo-result-title">{t.sent}</span>
+						<button class="demo-reset" type="button" onclick={reset}>{t.again}</button>
 					</div>
 					<pre><code>status: decided
 option: {decidedOption.id}</code></pre>
 					<p class="demo-result-note">
-						The agent receives this as the tool result and continues in the same turn.
+						{t.note}
 					</p>
 				</div>
 			{:else}
 				<p class="demo-choice">
-					<span>Your choice</span>
-					<output aria-live="polite">{selectedOption?.name ?? 'Select an option'}</output>
+					<span>{t.yourChoice}</span>
+					<output aria-live="polite">{selectedOption?.name ?? t.select}</output>
 				</p>
 				<button
 					class="btn btn-primary demo-confirm"
@@ -110,7 +114,7 @@ option: {decidedOption.id}</code></pre>
 					disabled={!selected}
 					onclick={confirm}
 				>
-					Confirm decision
+					{t.confirm}
 				</button>
 			{/if}
 		</div>

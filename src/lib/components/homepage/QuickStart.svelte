@@ -1,18 +1,18 @@
 <script lang="ts">
 	import CodeBlock from '#lib/components/global/CodeBlock.svelte';
 	import CopyButton from '#lib/components/global/CopyButton.svelte';
+	import RichText from '#lib/components/global/RichText.svelte';
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { site } from '#lib/data/site';
+	import { i18n } from '#lib/i18n';
 
-	const prompt =
-		"I'm not sure whether to keep X or move to Y. Show me the options in reasonBoard.";
+	const t = $derived(i18n.messages.quickStart);
 </script>
 
 <section id="quick-start" class="section">
 	<div class="container">
 		<SectionHead
-			title="Set it up with one command"
-			lede="Then ask your agent for a decision, in any project."
+			title={t.title} lede={t.lede}
 		/>
 
 		<div class="quickstart-grid">
@@ -20,9 +20,9 @@
 				<div class="qs-step">
 					<span class="qs-num">1</span>
 					<div class="qs-body">
-						<h3>Check the requirements</h3>
+						<h3>{t.requirements.title}</h3>
 						<p>
-							Node.js 20 or later, and a coding agent that supports stdio MCP servers. Your projects can be in any language.
+							{t.requirements.body}
 						</p>
 					</div>
 				</div>
@@ -30,14 +30,12 @@
 				<div class="qs-step">
 					<span class="qs-num">2</span>
 					<div class="qs-body">
-						<h3>Set up your agents</h3>
+						<h3>{t.setup.title}</h3>
 						<div class="qs-code">
-							<CodeBlock label="In your terminal" code={site.installCommand} />
+							<CodeBlock label={t.setup.codeLabel} code={site.installCommand} />
 						</div>
 						<p class="qs-note">
-							It finds your coding agents, shows what it would change and asks first. Then it
-							registers reasonBoard for all your projects and allows its tools, so the agent
-							doesn’t ask before every call.
+							{t.setup.note}
 						</p>
 					</div>
 				</div>
@@ -45,16 +43,16 @@
 				<div class="qs-step">
 					<span class="qs-num">3</span>
 					<div class="qs-body">
-						<h3>Ask for a decision</h3>
+						<h3>{t.ask.title}</h3>
 						<div class="prompt-card">
 							<div class="prompt-head">
-								<span class="prompt-label">Try this prompt</span>
-								<CopyButton code={prompt} tone="surface" />
+								<span class="prompt-label">{t.ask.label}</span>
+								<CopyButton code={t.ask.prompt} tone="surface" />
 							</div>
-							<p>{prompt}</p>
+							<p>{t.ask.prompt}</p>
 						</div>
 						<p class="qs-note">
-							Start a new session of your agent first. The view also opens by itself when an answer compares engineering paths.
+							{t.ask.note}
 						</p>
 					</div>
 				</div>
@@ -62,41 +60,25 @@
 
 			<aside class="quickstart-aside">
 				<div class="aside-card">
-					<h3>Good to know</h3>
+					<h3>{t.tips.title}</h3>
 					<ul>
-						<li>
-							<strong>See the changes first.</strong> <code>npx reasonboard setup --dry-run</code>
-							shows what it would do and stops.
-						</li>
-						<li>
-							<strong>No timeout by default.</strong> The agent waits as long as you need. Set
-							<code>REASONBOARD_TIMEOUT_MS</code> to add a limit.
-						</li>
-						<li>
-							<strong>Headless machine?</strong> Set <code>REASONBOARD_NO_OPEN</code>; the decision URL
-							arrives in the first progress message.
-						</li>
-						<li>
-							<strong>Check the connection.</strong> In Claude Code, <code>claude mcp list</code> should say
-							<code>✔ Connected</code>.
-						</li>
+						{#each t.tips.items as tip}
+							<li><RichText text={tip} /></li>
+						{/each}
 					</ul>
 				</div>
 
 				<div class="aside-card aside-card-quiet">
-					<h3>Which agents it covers</h3>
+					<h3>{t.agents.title}</h3>
 					<p>
-						Setup covers Claude Code, Codex, Cursor, OpenCode, Antigravity CLI, Gemini CLI, Cline CLI
-						and Zed. In any other client with stdio support, such as VS Code or Windsurf, register
-						<code>npx -y reasonboard</code> as the server command.
+						<RichText text={t.agents.body} />
 					</p>
 				</div>
 
 				<div class="aside-card aside-card-quiet">
-					<h3>No cloud, no account</h3>
+					<h3>{t.cloud.title}</h3>
 					<p>
-						The page is served from <code>127.0.0.1</code>, behind a secret token per decision.
-						Decisions live in memory only.
+						<RichText text={t.cloud.body} />
 					</p>
 				</div>
 			</aside>
@@ -229,7 +211,7 @@
 		border-top: 0;
 	}
 
-	.aside-card li strong {
+	.aside-card li :global(strong) {
 		color: var(--color-ink);
 	}
 

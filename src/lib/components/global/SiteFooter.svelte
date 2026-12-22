@@ -1,46 +1,49 @@
 <script lang="ts">
 	import Logo from './Logo.svelte';
 	import { site } from '#lib/data/site';
+	import { i18n } from '#lib/i18n';
+
+	const t = $derived(i18n.messages.footer);
 </script>
 
 <footer class="site-footer">
 	<div class="container footer-grid">
 		<div class="footer-brand">
-			<a class="brand" href="/">
+			<a class="brand" href={i18n.href('/')}>
 				<Logo size={34} />
 				<span class="wordmark"><strong>reason</strong>Board</span>
 			</a>
-			<p class="footer-tagline">{site.tagline}</p>
+			<p class="footer-tagline">{i18n.messages.site.tagline}</p>
 			<p class="footer-note">
-				A local MCP server for coding agents. No accounts, no cloud.
+				{t.note}
 			</p>
 		</div>
 
 		<nav class="footer-col" aria-labelledby="footer-product">
-			<h2 id="footer-product">Product</h2>
+			<h2 id="footer-product">{t.product}</h2>
 			<ul>
-				<li><a href="/#how-it-works">How it works</a></li>
-				<li><a href="/#the-page">The decision page</a></li>
-				<li><a href="/#deep-dives">Deep dives</a></li>
-				<li><a href="/guide">Guide</a></li>
-				<li><a href="/#principles">Its three rules</a></li>
+				<li><a href={i18n.href('/#how-it-works')}>{t.howItWorks}</a></li>
+				<li><a href={i18n.href('/#the-page')}>{t.page}</a></li>
+				<li><a href={i18n.href('/#deep-dives')}>{t.deepDives}</a></li>
+				<li><a href={i18n.href('/guide')}>{t.guide}</a></li>
+				<li><a href={i18n.href('/#principles')}>{t.principles}</a></li>
 			</ul>
 		</nav>
 
 		<nav class="footer-col" aria-labelledby="footer-start">
-			<h2 id="footer-start">Get started</h2>
+			<h2 id="footer-start">{t.start}</h2>
 			<ul>
-				<li><a href="/#quick-start">Quick start</a></li>
-				<li><a href="/#faq">FAQ</a></li>
+				<li><a href={i18n.href('/#quick-start')}>{t.quickStart}</a></li>
+				<li><a href={i18n.href('/#faq')}>{t.faq}</a></li>
 				<li><a href="/llms.txt">llms.txt</a></li>
-				<li><a href="/sitemap.xml">Sitemap</a></li>
+				<li><a href="/sitemap.xml">{t.sitemap}</a></li>
 			</ul>
 		</nav>
 	</div>
 
 	<div class="container footer-bottom">
-		<p>reasonBoard v{site.version} · MCP server for coding agents</p>
-		<p>Runs locally on 127.0.0.1</p>
+		<p>reasonBoard v{site.version} · {t.kind}</p>
+		<p>{t.local}</p>
 	</div>
 </footer>
 

@@ -12,37 +12,36 @@
 	import ProjectReferences from '#lib/components/guide/ProjectReferences.svelte';
 	import TopBar from '#lib/components/guide/TopBar.svelte';
 	import { guideSections } from '#lib/data/guide';
+	import { i18n } from '#lib/i18n';
+
+	const t = $derived(i18n.messages.guide);
 </script>
 
 <Seo
-	title="Guide | reasonBoard"
-	description="Learn how to use reasonBoard: option cards, project references, the discussion panel, the context picker, deep dives, the MCP tools, configuration and security."
-	path="/guide"
+	title={t.seoTitle} description={t.seoDescription}
 />
 
 <section class="guide-hero">
 	<div class="container">
-		<h1>How to use reasonBoard</h1>
+		<h1>{t.title}</h1>
 		<p class="lede">
-			A practical tour of the page reasonBoard opens in your browser and the tools behind it: how to read
-			the options, open your editor from a reference, ask the agent questions, export a section as an
-			image and finish the decision.
+			{t.lede}
 		</p>
 		<div class="guide-hero-actions">
-			<a class="btn btn-primary" href="/#quick-start">
-				Quick start
+			<a class="btn btn-primary" href={i18n.href('/#quick-start')}>
+				{t.quickStart}
 				<Icon name="arrow-right" size={18} />
 			</a>
-			<a class="btn btn-secondary" href="/#demo">Try the demo</a>
+			<a class="btn btn-secondary" href={i18n.href('/#demo')}>{t.demo}</a>
 		</div>
 	</div>
 </section>
 
 <div class="container guide-layout">
-	<nav class="guide-toc" aria-label="On this page">
-		<p class="guide-toc-title">On this page</p>
+	<nav class="guide-toc" aria-label={t.toc}>
+		<p class="guide-toc-title">{t.toc}</p>
 		<ol>
-			{#each guideSections as section (section.id)}
+			{#each guideSections[i18n.locale] as section (section.id)}
 				<li>
 					<a href={`#${section.id}`}>
 						{section.title}
@@ -65,15 +64,28 @@
 		<PrivacySecurity />
 
 		<aside class="guide-extra" aria-labelledby="guide-extra-h">
-			<h2 id="guide-extra-h">Save any section as an image</h2>
-			<p>
-				Point at a section or a block and two buttons appear next to its title:
-				<strong>Copy as image</strong> puts a PNG on the clipboard and <strong>Download PNG</strong>
-				saves it. The image is drawn at twice the screen resolution in your current light or dark
-				theme with the whole content, without scrollbars or controls, and is named after the section
-				— for example <code>comparison.png</code>. If your browser can’t copy images, use
-				<strong>Download PNG</strong>; older Safari downloads an <code>.svg</code> instead.
-			</p>
+			{#if i18n.locale === 'es'}
+				<h2 id="guide-extra-h">Guarda cualquier sección como imagen</h2>
+				<p>
+					Pasa el puntero sobre una sección o un bloque y aparecen dos botones junto a su título:
+					<strong>Copy as image</strong> pone un PNG en el portapapeles y <strong>Download PNG</strong>
+					lo guarda. La imagen se dibuja al doble de la resolución de pantalla, en tu tema claro u oscuro
+					actual y con todo el contenido, sin barras de desplazamiento ni controles, y lleva el nombre de
+					la sección, por ejemplo <code>comparison.png</code>. Si tu navegador no puede copiar imágenes,
+					usa <strong>Download PNG</strong>; las versiones antiguas de Safari descargan un
+					<code>.svg</code>.
+				</p>
+			{:else}
+				<h2 id="guide-extra-h">Save any section as an image</h2>
+				<p>
+					Point at a section or a block and two buttons appear next to its title:
+					<strong>Copy as image</strong> puts a PNG on the clipboard and <strong>Download PNG</strong>
+					saves it. The image is drawn at twice the screen resolution in your current light or dark
+					theme with the whole content, without scrollbars or controls, and is named after the section
+					— for example <code>comparison.png</code>. If your browser can’t copy images, use
+					<strong>Download PNG</strong>; older Safari downloads an <code>.svg</code> instead.
+				</p>
+			{/if}
 		</aside>
 	</div>
 </div>

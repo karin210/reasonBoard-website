@@ -1,28 +1,32 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
 	import Logo from './Logo.svelte';
-	import { site } from '#lib/data/site';
+	import LanguageSwitch from './LanguageSwitch.svelte';
+	import { siteNav } from '#lib/data/site';
+	import { i18n } from '#lib/i18n';
 
 	let menuOpen = $state(false);
+	const t = $derived(i18n.messages.header);
 </script>
 
 <header class="site-header">
 	<div class="container header-inner">
-		<a class="brand" href="/" aria-label="reasonBoard home">
+		<a class="brand" href={i18n.href('/')} aria-label={t.home}>
 			<Logo size={34} />
 			<span class="wordmark"><strong>reason</strong>Board</span>
 		</a>
 
-		<nav class="site-nav" aria-label="Main">
+		<nav class="site-nav" aria-label={t.main}>
 			<ul>
-				{#each site.nav as item}
-					<li><a href={item.href}>{item.label}</a></li>
+				{#each siteNav as item (item.path)}
+					<li><a href={i18n.href(item.path)}>{t.nav[item.label]}</a></li>
 				{/each}
 			</ul>
 		</nav>
 
 		<div class="header-actions">
-			<a class="btn btn-primary header-cta" href="/#quick-start">Install</a>
+			<LanguageSwitch />
+			<a class="btn btn-primary header-cta" href={i18n.href('/#quick-start')}>{t.install}</a>
 
 			<details class="mobile-menu" bind:open={menuOpen}>
 				<summary
@@ -31,18 +35,18 @@
 					}}
 				>
 					<Icon name="menu" size={20} />
-					<span class="visually-hidden">Menu</span>
+					<span class="visually-hidden">{t.menu}</span>
 				</summary>
 				<div class="mobile-menu-panel">
-					<nav aria-label="Mobile">
+					<nav aria-label={t.mobile}>
 						<ul>
-							{#each site.nav as item}
+							{#each siteNav as item (item.path)}
 								<li>
-									<a href={item.href} onclick={() => (menuOpen = false)}>{item.label}</a>
+									<a href={i18n.href(item.path)} onclick={() => (menuOpen = false)}>{t.nav[item.label]}</a>
 								</li>
 							{/each}
 							<li>
-								<a href="/#quick-start" onclick={() => (menuOpen = false)}>Install reasonBoard</a>
+								<a href={i18n.href('/#quick-start')} onclick={() => (menuOpen = false)}>{t.installLong}</a>
 							</li>
 						</ul>
 					</nav>
@@ -178,6 +182,13 @@
 
 		.mobile-menu {
 			display: block;
+		}
+	}
+
+	/* No room for everything here; the menu also links to the install steps. */
+	@media (max-width: 23rem) {
+		.header-cta {
+			display: none;
 		}
 	}
 </style>

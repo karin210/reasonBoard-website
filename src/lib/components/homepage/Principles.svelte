@@ -1,15 +1,16 @@
 <script lang="ts">
 	import { principles } from '#lib/data/principles';
+	import { i18n } from '#lib/i18n';
 </script>
 
 <section id="principles" class="principles">
 	<div class="container">
 		<div class="principles-head">
-			<h2>Three rules it always follows</h2>
+			<h2>{i18n.messages.principles.title}</h2>
 		</div>
 
 		<ol class="principle-list">
-			{#each principles as item (item.title)}
+			{#each principles[i18n.locale] as item (item.title)}
 				<li>
 					<h3>{item.title}</h3>
 					<p>{item.body}</p>

@@ -1,18 +1,21 @@
 <script lang="ts">
 	import Icon from '#lib/components/global/Icon.svelte';
+	import RichText from '#lib/components/global/RichText.svelte';
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { faqItems } from '#lib/data/faq';
+	import { i18n } from '#lib/i18n';
+
+	const t = $derived(i18n.messages.faq);
 </script>
 
 <section id="faq" class="section">
 	<div class="container faq-grid">
 		<SectionHead
-			title="Frequently asked questions"
-			lede="Privacy, timeouts, agents, and what reasonBoard doesn’t do yet."
+			title={t.title} lede={t.lede}
 		/>
 
 		<div class="faq-list">
-			{#each faqItems as item (item.id)}
+			{#each faqItems[i18n.locale] as item (item.id)}
 				<details class="faq-item">
 					<summary>
 						<span>{item.question}</span>
@@ -25,8 +28,7 @@
 			{/each}
 
 			<p class="faq-more">
-				The full security model, tool schemas and configuration live in the reasonBoard repository’s
-				<code>docs/</code> folder.
+				<RichText text={t.more} />
 			</p>
 		</div>
 	</div>

@@ -1,17 +1,29 @@
 import type { RequestHandler } from './$types';
+import { defaultLocale, locales, localizePath, type Locale } from '#lib/i18n/locales';
 
 const paths = ['/', '/guide'];
 
 export const GET: RequestHandler = ({ url }) => {
+	const href = (path: string, locale: Locale) => new URL(localizePath(path, locale), url.origin).href;
+	const alternate = (hreflang: string, target: string) =>
+		`\t\t<xhtml:link rel="alternate" hreflang="${hreflang}" href="${target}"/>`;
+
 	const urls = paths
-		.map(
-			(path) =>
-				`\t<url>\n\t\t<loc>${new URL(path, url.origin).href}</loc>\n\t\t<changefreq>weekly</changefreq>\n\t</url>`
-		)
+		.flatMap((path) => {
+			const alternates = [
+				...locales.map((locale) => alternate(locale, href(path, locale))),
+				alternate('x-default', href(path, defaultLocale))
+			].join('\n');
+
+			return locales.map(
+				(locale) =>
+					`\t<url>\n\t\t<loc>${href(path, locale)}</loc>\n${alternates}\n\t\t<changefreq>weekly</changefreq>\n\t</url>`
+			);
+		})
 		.join('\n');
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

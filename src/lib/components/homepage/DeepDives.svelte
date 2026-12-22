@@ -2,6 +2,13 @@
 	import Icon from '#lib/components/global/Icon.svelte';
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { blockKindDetails } from '#lib/data/blocks';
+	import { demoDecisions } from '#lib/data/demo';
+	import { i18n } from '#lib/i18n';
+
+	const t = $derived(i18n.messages.deepDives);
+	const optionName = $derived(
+		demoDecisions[i18n.locale].options.find((option) => option.id === 'jotai')?.name ?? ''
+	);
 </script>
 
 <section id="deep-dives" class="section">
@@ -9,27 +16,16 @@
 		<div class="dive-grid">
 			<div class="dive-copy">
 				<SectionHead
-					title="A deep dive for every option"
-					lede="Open an option in its own tab and the agent breaks down what choosing it would mean for this project, mostly as charts and diagrams."
+					title={t.title} lede={t.lede}
 				/>
 
 				<ul class="dive-points">
-					<li>
-						<Icon name="check" size={18} />
-						<span>Composed for this option, not filled from a fixed template.</span>
-					</li>
-					<li>
-						<Icon name="check" size={18} />
-						<span>16 block kinds, from graphs and sequences to metrics, risks, files and wireframes.</span>
-					</li>
-					<li>
-						<Icon name="check" size={18} />
-						<span>Files read from disk: today’s code next to the agent’s changes.</span>
-					</li>
-					<li>
-						<Icon name="check" size={18} />
-						<span>One tab per option, so two futures can sit side by side.</span>
-					</li>
+					{#each t.points as point}
+						<li>
+							<Icon name="check" size={18} />
+							<span>{point}</span>
+						</li>
+					{/each}
 				</ul>
 			</div>
 
@@ -37,21 +33,21 @@
 				<div class="dive-window" aria-hidden="true">
 					<div class="dive-window-bar">
 						<span class="dive-window-dot"></span>
-						<span>Deep dive · Migrate to jotai</span>
-						<span class="dive-window-tag">Option 2 of 2</span>
+						<span>{t.windowTitle} · {optionName}</span>
+						<span class="dive-window-tag">{t.windowTag}</span>
 					</div>
 					<div class="dive-window-body">
-						<h3>Migrate to jotai</h3>
+						<h3>{optionName}</h3>
 						<ul class="benefits">
-							<li>Atom-level re-renders</li>
-							<li>Derived atoms</li>
-							<li>React 19 Suspense</li>
+							{#each t.benefits as benefit}
+								<li>{benefit}</li>
+							{/each}
 						</ul>
 
 						<div class="dive-block">
-							<p class="dive-block-title">Metrics</p>
+							<p class="dive-block-title">{t.metrics}</p>
 							<div class="metric-row">
-								<span>Re-render churn</span>
+								<span>{t.churn}</span>
 								<span class="metric-values"><s>38</s> → <strong>9</strong></span>
 							</div>
 							<div class="metric-bars">
@@ -59,7 +55,7 @@
 								<span class="bar bar-after" style="--bar: 19%"></span>
 							</div>
 							<div class="metric-row">
-								<span>Bundle size</span>
+								<span>{t.bundle}</span>
 								<span class="metric-values">12 → <strong class="worse">18 kB</strong></span>
 							</div>
 							<div class="metric-bars">
@@ -69,7 +65,7 @@
 						</div>
 
 						<div class="dive-block">
-							<p class="dive-block-title">Repository layout</p>
+							<p class="dive-block-title">{t.layout}</p>
 							<ul class="file-tree">
 								<li><span class="change-mark change-added">+</span> src/atoms/cart.ts</li>
 								<li><span class="change-mark change-edited">~</span> src/stores/cart.ts</li>
@@ -78,21 +74,21 @@
 						</div>
 
 						<p class="dive-window-foot">
-							Prepared on demand by the agent, from your real project files.
+							{t.foot}
 						</p>
 					</div>
 				</div>
-				<p class="dive-caption">An example deep dive for one option. The agent chooses the blocks.</p>
+				<p class="dive-caption">{t.caption}</p>
 			</div>
 		</div>
 
 		<div class="block-kinds">
 			<div class="block-kinds-head">
-				<h3>The 16 block kinds</h3>
-				<p>The agent picks the ones that explain this decision.</p>
+				<h3>{t.kindsTitle}</h3>
+				<p>{t.kindsBody}</p>
 			</div>
 			<ul class="block-grid">
-				{#each blockKindDetails as block (block.name)}
+				{#each blockKindDetails[i18n.locale] as block (block.name)}
 					<li>
 						<strong>{block.name}</strong>
 						<span>{block.description}</span>

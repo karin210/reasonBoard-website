@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { i18n } from '#lib/i18n';
 	import Icon from './Icon.svelte';
 
 	let {
@@ -13,7 +14,8 @@
 	let failed = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
-	const label = $derived(failed ? 'Select and copy' : copied ? 'Copied' : 'Copy');
+	const t = $derived(i18n.messages.copy);
+	const label = $derived(failed ? t.failed : copied ? t.copied : t.copy);
 
 	$effect(() => {
 		return () => {
@@ -43,12 +45,12 @@
 	class="copy-btn copy-btn-{tone}"
 	type="button"
 	data-copied={copied ? 'true' : 'false'}
-	aria-label={copied ? 'Copied to clipboard' : 'Copy to clipboard'}
+	aria-label={copied ? t.copiedLabel : t.copyLabel}
 	onclick={copy}
 >
 	<Icon name={copied ? 'check' : 'copy'} size={14} />
 	<span>{label}</span>
 </button>
 <span class="visually-hidden" aria-live="polite">
-	{copied ? 'Copied to clipboard' : failed ? 'Could not copy. Select the text and copy it manually.' : ''}
+	{copied ? t.copiedLabel : failed ? t.failedLabel : ''}
 </span>

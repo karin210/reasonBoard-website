@@ -1,10 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { getGuideSection } from '#lib/data/guide';
+	import { i18n } from '#lib/i18n';
 
 	let { id, children }: { id: string; children: Snippet } = $props();
 
-	const section = $derived(getGuideSection(id));
+	const section = $derived(getGuideSection(id, i18n.locale));
 </script>
 
 <section {id} class="guide-section">

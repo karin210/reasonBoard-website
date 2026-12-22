@@ -1,12 +1,19 @@
 <script lang="ts">
 	import type { FeatureVisualKind } from '#lib/data/features';
-	import { demoDecision } from '#lib/data/demo';
+	import RichText from '#lib/components/global/RichText.svelte';
+	import { demoDecisions } from '#lib/data/demo';
+	import { i18n } from '#lib/i18n';
 	import { bestScore, fitPercent, scoreFor } from '#lib/utils/decision';
 
 	let { kind }: { kind: FeatureVisualKind } = $props();
 
-	const jotaiOption =
-		demoDecision.options.find((option) => option.id === 'jotai') ?? demoDecision.options[1];
+	const t = $derived(i18n.messages.features.visual);
+	const demo = $derived(i18n.messages.demo);
+	const dive = $derived(i18n.messages.deepDives);
+	const demoDecision = $derived(demoDecisions[i18n.locale]);
+	const jotaiOption = $derived(
+		demoDecision.options.find((option) => option.id === 'jotai') ?? demoDecision.options[1]
+	);
 </script>
 
 {#if kind === 'cards'}
@@ -18,8 +25,8 @@
 			</div>
 			<p class="mini-summary">{jotaiOption.summary}</p>
 			<div class="mini-badges">
-				<span class="badge badge-bad">Effort high</span>
-				<span class="badge badge-mid">Risk medium</span>
+				<span class="badge badge-bad">{demo.effort} {demo.levels[jotaiOption.effort]}</span>
+				<span class="badge badge-mid">{demo.risk} {demo.levels[jotaiOption.risk]}</span>
 			</div>
 			<ul class="mini-list">
 				{#each jotaiOption.pros.slice(0, 2) as pro}
@@ -36,8 +43,8 @@
 		<table>
 			<thead>
 				<tr>
-					<th>Criterion</th>
-					<th>Stay</th>
+					<th>{t.criterion}</th>
+					<th>{t.stay}</th>
 					<th>Jotai</th>
 				</tr>
 			</thead>
@@ -63,7 +70,7 @@
 					</tr>
 				{/each}
 				<tr class="fit-row">
-					<th scope="row">Weighted fit</th>
+					<th scope="row">{demo.fit}</th>
 					{#each demoDecision.options as option (option.id)}
 						<td>
 							<strong>{fitPercent(option, demoDecision.criteria)}%</strong>
@@ -111,68 +118,67 @@
 			<g class="node node-unchanged" transform="translate(10 80)">
 				<rect width="102" height="50" rx="5" />
 				<text x="51" y="22" text-anchor="middle" class="name">~40</text>
-				<text x="51" y="36" text-anchor="middle" class="kind">components</text>
+				<text x="51" y="36" text-anchor="middle" class="kind">{t.components}</text>
 			</g>
 
 			<g class="node node-removed" transform="translate(228 8)">
 				<rect width="112" height="44" rx="5" />
 				<text x="56" y="19" text-anchor="middle" class="name removed-name">cartStore</text>
-				<text x="56" y="33" text-anchor="middle" class="kind">removed</text>
+				<text x="56" y="33" text-anchor="middle" class="kind">{t.removed}</text>
 			</g>
 
 			<g class="node node-added" transform="translate(228 78)">
 				<rect width="122" height="46" rx="5" />
 				<text x="61" y="20" text-anchor="middle" class="name">cart atoms</text>
-				<text x="61" y="34" text-anchor="middle" class="kind">added</text>
+				<text x="61" y="34" text-anchor="middle" class="kind">{t.added}</text>
 			</g>
 
 			<g class="node node-added" transform="translate(228 150)">
 				<rect width="122" height="46" rx="5" />
 				<text x="61" y="20" text-anchor="middle" class="name">cartTotalsAtom</text>
-				<text x="61" y="34" text-anchor="middle" class="kind">derived · added</text>
+				<text x="61" y="34" text-anchor="middle" class="kind">{t.derivedAdded}</text>
 			</g>
 		</svg>
-		<p class="diagram-note">vs today: 1 removed · 2 added · 3 new connections</p>
+		<p class="diagram-note">{t.diagramNote}</p>
 	</div>
 {:else if kind === 'discussion'}
 	<div class="visual visual-discussion" aria-hidden="true">
 		<div class="chat-head">
-			<span class="chat-title">Discussion</span>
-			<span class="chat-topics">2 topics</span>
+			<span class="chat-title">{t.discussion}</span>
+			<span class="chat-topics">{t.topics}</span>
 		</div>
 		<div class="chat-body">
 			<div class="bubble bubble-dev">
-				<p>Why is migration cost a 2?</p>
-				<span class="bubble-meta">You · just now</span>
+				<p>{t.question}</p>
+				<span class="bubble-meta">{t.questionMeta}</span>
 			</div>
 			<div class="bubble bubble-agent">
 				<p>
-					It touches ~40 components. The rewrite can go store by store, starting with
-					<code>cartStore</code>.
+					<RichText text={t.answer} />
 				</p>
-				<span class="bubble-meta">Agent · read <code>src/stores/cart.ts</code></span>
+				<span class="bubble-meta"><RichText text={t.answerMeta} /></span>
 			</div>
 		</div>
 		<div class="chat-composer">
-			<span>Ask about this option…</span>
+			<span>{t.ask}</span>
 			<span class="chat-send">↑</span>
 		</div>
 	</div>
 {:else if kind === 'deepdive'}
 	<div class="visual visual-dive" aria-hidden="true">
 		<div class="dive-head">
-			<p class="dive-eyebrow">Deep dive · Migrate to jotai</p>
+			<p class="dive-eyebrow">{dive.windowTitle} · {jotaiOption.name}</p>
 			<ul class="dive-chips">
-				<li>Minimal re-renders</li>
-				<li>Derived atoms</li>
-				<li>Suspense-ready</li>
+				{#each t.chips as chip}
+					<li>{chip}</li>
+				{/each}
 			</ul>
 		</div>
 		<div class="dive-block">
-			<p class="dive-block-title">Metrics</p>
+			<p class="dive-block-title">{dive.metrics}</p>
 			<div class="metric">
 				<div class="metric-row">
-					<span>Re-render churn</span>
+					<span>{dive.churn}</span>
 					<span class="metric-values"><s>38</s> → <strong>9</strong></span>
 				</div>
 				<div class="metric-bars">
@@ -182,7 +188,7 @@
 			</div>
 			<div class="metric">
 				<div class="metric-row">
-					<span>Bundle size</span>
+					<span>{dive.bundle}</span>
 					<span class="metric-values">12 → <strong class="worse">18 kB</strong></span>
 				</div>
 				<div class="metric-bars">
@@ -196,13 +202,13 @@
 	<div class="visual visual-local" aria-hidden="true">
 		<div class="terminal">
 			<p><span class="terminal-prompt">$</span> claude mcp list</p>
-			<p class="terminal-ok"><span>✓</span> reasonboard · connected</p>
+			<p class="terminal-ok"><span>✓</span> reasonboard · {t.connected}</p>
 			<p class="terminal-dim">http://127.0.0.1:51234/d/7f3a…</p>
 		</div>
 		<ul class="local-facts">
-			<li>192-bit token</li>
-			<li>in memory</li>
-			<li>127.0.0.1 only</li>
+			{#each t.localFacts as fact}
+				<li>{fact}</li>
+			{/each}
 		</ul>
 	</div>
 {/if}
@@ -465,7 +471,7 @@
 		font-size: 0.72rem;
 	}
 
-	.bubble code {
+	.bubble :global(code) {
 		padding: 0 0.2em;
 		border-radius: 3px;
 		background: var(--color-surface);

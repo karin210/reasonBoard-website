@@ -67,6 +67,8 @@ Requirements: Node.js 20 or later, and an MCP client with stdio support.
 - [Guide](${origin}/guide)
 - [Quick start](${origin}/#quick-start)
 - [FAQ](${origin}/#faq)
+- [Homepage in Spanish](${origin}/es)
+- [Guide in Spanish](${origin}/es/guide)
 - [Sitemap](${origin}/sitemap.xml)
 `;
 

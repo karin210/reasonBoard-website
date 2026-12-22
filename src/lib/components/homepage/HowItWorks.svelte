@@ -1,6 +1,7 @@
 <script lang="ts">
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { steps } from '#lib/data/how-it-works';
+	import { i18n } from '#lib/i18n';
 
 	let route: HTMLDivElement | undefined = $state();
 	let drawState = $state<'idle' | 'waiting' | 'drawn'>('idle');
@@ -29,8 +30,7 @@
 <section id="how-it-works" class="section">
 	<div class="container">
 		<SectionHead
-			title="How a question becomes a decision"
-			lede="reasonBoard doesn’t decide for you. It puts the options where you can compare them, then returns one answer to the agent."
+			title={i18n.messages.howItWorks.title} lede={i18n.messages.howItWorks.lede}
 		/>
 
 		<div class="route" bind:this={route} data-state={drawState}>
@@ -57,7 +57,7 @@
 			</svg>
 
 			<ol class="steps">
-				{#each steps as step (step.title)}
+				{#each steps[i18n.locale] as step (step.title)}
 					<li>
 						<h3>{step.title}</h3>
 						<p>{step.body}</p>

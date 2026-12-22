@@ -1,18 +1,18 @@
 <script lang="ts">
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { features } from '#lib/data/features';
+	import { i18n } from '#lib/i18n';
 	import FeatureVisual from './FeatureVisual.svelte';
 </script>
 
 <section id="the-page" class="section">
 	<div class="container">
 		<SectionHead
-			title="What the decision page shows"
-			lede="Everything the agent sends is validated before it reaches the page."
+			title={i18n.messages.features.title} lede={i18n.messages.features.lede}
 		/>
 
 		<div class="feature-grid">
-			{#each features as feature (feature.id)}
+			{#each features[i18n.locale] as feature (feature.id)}
 				<article class="feature" data-feature={feature.id}>
 					<div class="feature-copy">
 						<h3>{feature.title}</h3>
