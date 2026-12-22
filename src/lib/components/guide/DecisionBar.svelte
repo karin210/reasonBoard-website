@@ -14,7 +14,7 @@
 			<strong>{sample.name}</strong>
 		</div>
 		<div class="bar-sample-actions">
-			<span class="bar-sample-btn is-primary">Confirm decision</span>
+			<span class="bar-sample-btn is-primary">Submit decision</span>
 		</div>
 	</div>
 {/snippet}
@@ -44,7 +44,7 @@
 					</dd>
 				</div>
 				<div id="confirm-decision">
-					<dt>Confirm decision</dt>
+					<dt>Submit decision</dt>
 					<dd>Registra tu elección. Está deshabilitado hasta que se selecciona una opción.</dd>
 				</div>
 			</dl>
@@ -141,7 +141,7 @@
 					</dd>
 				</div>
 				<div id="confirm-decision">
-					<dt>Confirm decision</dt>
+					<dt>Submit decision</dt>
 					<dd>Records your choice. It stays disabled until an option is selected.</dd>
 				</div>
 			</dl>

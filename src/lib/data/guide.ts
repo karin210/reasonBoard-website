@@ -41,7 +41,7 @@ export const guideSections: Record<Locale, GuideSectionMeta[]> = {
 		{
 			id: 'decision-bar',
 			title: 'Decision bar and endings',
-			lede: 'The bar pinned at the bottom of every page holds your choice and Confirm decision. Once you confirm, it tells you the agent has your answer.'
+			lede: 'The bar pinned at the bottom of every page holds your choice and Submit decision. Once you confirm, it tells you the agent has your answer.'
 		},
 		{
 			id: 'mcp-tools',
@@ -93,7 +93,7 @@ export const guideSections: Record<Locale, GuideSectionMeta[]> = {
 		{
 			id: 'decision-bar',
 			title: 'Barra de decisión y cierres',
-			lede: 'La barra fija en la parte inferior de cada página contiene tu elección y Confirm decision. Cuando confirmas, te indica que el agente tiene tu respuesta.'
+			lede: 'La barra fija en la parte inferior de cada página contiene tu elección y Submit decision. Cuando confirmas, te indica que el agente tiene tu respuesta.'
 		},
 		{
 			id: 'mcp-tools',

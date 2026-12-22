@@ -101,7 +101,7 @@ export const en = {
 		note: 'The agent receives this as the tool result and continues in the same turn.',
 		yourChoice: 'Your choice',
 		select: 'Select an option',
-		confirm: 'Confirm decision'
+		confirm: 'Submit decision'
 	},
 	howItWorks: {
 		title: 'How a question becomes a decision',

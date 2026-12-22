@@ -103,7 +103,7 @@ export const es: Messages = {
 		note: 'El agente recibe esto como resultado de la herramienta y continúa en el mismo turno.',
 		yourChoice: 'Tu elección',
 		select: 'Selecciona una opción',
-		confirm: 'Confirmar decisión'
+		confirm: 'Enviar decisión'
 	},
 	howItWorks: {
 		title: 'Cómo una pregunta se convierte en una decisión',
