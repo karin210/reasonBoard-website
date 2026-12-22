@@ -103,7 +103,30 @@ export const es: Messages = {
 	},
 	howItWorks: {
 		title: 'Cómo una pregunta se convierte en una decisión',
-		lede: 'reasonBoard no decide por ti. Pone las opciones donde puedes compararlas y luego le devuelve una sola respuesta al agente.'
+		lede: 'reasonBoard no decide por ti. Pone las opciones donde puedes compararlas y luego le devuelve una sola respuesta al agente.',
+		useCase: {
+			title: 'Un ejemplo: ¿un monorepo o dos repos?',
+			lede: 'Una tienda tiene su web y su API en repos separados, y los tipos compartidos se desajustan. Quien la desarrolla le pregunta al agente qué hacer.',
+			terminalTitle: 'Agente de programación, en la terminal',
+			prompt: '¿Conviene unir shop-web y shop-api en un monorepo o dejarlos como dos repos?',
+			research: 'Voy a revisar cómo comparten tipos y cómo se despliegan los dos repos.',
+			researchDetail: 'Leyó shop-web/types/api.ts, shop-api/internal/http',
+			opening:
+				'Abrí la comparación en tu navegador y espero tu respuesta ahí. Presiona Esc si quieres hablar conmigo aquí primero.',
+			openingDetail: 'reasonboard · request_decision',
+			waiting: 'Esperando tu elección…',
+			terminalCaption:
+				'**1. Preguntas en tu terminal.** El agente lee el código y llama a reasonBoard.',
+			viewCaption:
+				'**2. La decisión se abre en tu navegador.** La vista real, con las opciones, sus puntuaciones y la recomendación del agente.',
+			viewAlt:
+				'La vista de decisión de reasonBoard: el contexto, la recomendación del agente de mantener repos separados y generar el cliente, y dos tarjetas de opciones con esfuerzo, riesgo, reversibilidad, ventajas, desventajas y un ajuste ponderado de 89% y 69%.',
+			diagramCaption:
+				'**3. Ves qué cambiaría.** Más abajo en la misma página: lo que agrega y elimina la opción recomendada.',
+			diagramAlt:
+				'Diagrama de los repositorios y CI con la opción recomendada: se agregan openapi.yaml y un cliente de API generado, y se elimina el archivo de tipos copiado.',
+			enlarge: 'Abrir la imagen en tamaño completo'
+		}
 	},
 	features: {
 		title: 'Qué muestra la página de decisión',

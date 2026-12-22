@@ -101,7 +101,29 @@ export const en = {
 	},
 	howItWorks: {
 		title: 'How a question becomes a decision',
-		lede: 'reasonBoard doesn’t decide for you. It puts the options where you can compare them, then returns one answer to the agent.'
+		lede: 'reasonBoard doesn’t decide for you. It puts the options where you can compare them, then returns one answer to the agent.',
+		useCase: {
+			title: 'An example: one monorepo or two repos?',
+			lede: 'A shop keeps its web app and its API in separate repos, and the shared types drift apart. Its developer asks the agent what to do.',
+			terminalTitle: 'Coding agent, in the terminal',
+			prompt: 'Should shop-web and shop-api become one monorepo, or stay as two repos?',
+			research: 'I’ll check how the two repos share types and deploy.',
+			researchDetail: 'Read shop-web/types/api.ts, shop-api/internal/http',
+			opening:
+				'I’ve opened the comparison in your browser and I’ll wait for your answer there. Press Esc to talk to me here first.',
+			openingDetail: 'reasonboard · request_decision',
+			waiting: 'Waiting for your choice…',
+			terminalCaption: '**1. You ask in your terminal.** The agent reads the code and calls reasonBoard.',
+			viewCaption:
+				'**2. The decision opens in your browser.** The real view, with the options, their scores and the agent’s recommendation.',
+			viewAlt:
+				'The reasonBoard decision view: the context, the agent’s recommendation to keep separate repos and generate the client, and two option cards with effort, risk, reversibility, pros, cons and a weighted fit of 89% and 69%.',
+			diagramCaption:
+				'**3. You see what would change.** Further down the same page: what the recommended option adds and removes.',
+			diagramAlt:
+				'Diagram of the repositories and CI with the recommended option: openapi.yaml and a generated API client are added, and the copied types file is removed.',
+			enlarge: 'Open the image at full size'
+		}
 	},
 	features: {
 		title: 'What the decision page shows',

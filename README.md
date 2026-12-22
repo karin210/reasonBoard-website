@@ -38,6 +38,7 @@ The public site for [reasonBoard](https://github.com/karin210/reasonboard): a Sv
 | `src/styles/app.css` | Design tokens, light/dark themes, resets, buttons, badges |
 | `static/og.png` | 1200×630 social preview image |
 | `src/lib/assets/` | Logo (original PNG, SVG mark for light and dark backgrounds) and favicon |
+| `src/lib/assets/example/` | Screenshots of the real decision view for the use case in "How it works" |
 | `docs/` | Brand brief and design decisions |
 
 Imports use `#lib/...` for `src/lib/...`. The mapping lives in `package.json` (`imports`) and `tsconfig.json` (`paths`); change both if you rename it.
@@ -57,6 +58,7 @@ English is the default and has no URL prefix; Spanish lives under `/es`. The URL
 
 - Keep claims accurate to reasonBoard today: it is a public beta on npm (`npx reasonboard setup`), it does not write ADRs or structured output yet, and a recommendation is never preselected.
 - Do not add invented customers, logos, counts, benchmarks, URLs or testimonials.
+- The screenshots in "How it works" are captures of the real view, made from the product repository's `examples/monorepo-vs-split.json` in each language and colour scheme. Retake them when that interface changes; the terminal beside them is drawn in `UseCase.svelte`.
 - The zustand vs jotai decision in `src/lib/data/demo.ts` is an illustrative example, not a customer story.
 - Update every language when you change copy.
 - Update `site.ts`, `faq.ts`, the section data and `llms.txt` together when reasonBoard's behavior changes.

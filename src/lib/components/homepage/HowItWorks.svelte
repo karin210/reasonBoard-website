@@ -2,6 +2,7 @@
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { steps } from '#lib/data/how-it-works';
 	import { i18n } from '#lib/i18n';
+	import UseCase from './UseCase.svelte';
 
 	let route: HTMLDivElement | undefined = $state();
 	let drawState = $state<'idle' | 'waiting' | 'drawn'>('idle');
@@ -65,6 +66,8 @@
 				{/each}
 			</ol>
 		</div>
+
+		<UseCase />
 	</div>
 </section>
 
