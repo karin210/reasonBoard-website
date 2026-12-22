@@ -19,10 +19,10 @@ export interface Screenshot {
 export const useCaseScreenshots: Record<Locale, { view: Screenshot; diagram: Screenshot }> = {
 	en: {
 		view: { light: viewEnLight, dark: viewEnDark, width: 1600, height: 1984 },
-		diagram: { light: diagramEnLight, dark: diagramEnDark, width: 1216, height: 954 }
+		diagram: { light: diagramEnLight, dark: diagramEnDark, width: 1216, height: 1026 }
 	},
 	es: {
 		view: { light: viewEsLight, dark: viewEsDark, width: 1600, height: 1984 },
-		diagram: { light: diagramEsLight, dark: diagramEsDark, width: 1216, height: 986 }
+		diagram: { light: diagramEsLight, dark: diagramEsDark, width: 1216, height: 1026 }
 	}
 };
