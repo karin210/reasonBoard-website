@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { i18n } from '#lib/i18n';
 	import { localeDetails, locales, localizePath, stripLocale } from '#lib/i18n/locales';
+	import { withBase, withoutBase } from '#lib/utils/paths';
 
 	const others = $derived(locales.filter((locale) => locale !== i18n.locale));
 </script>
@@ -10,7 +11,7 @@
 {#each others as locale (locale)}
 	<a
 		class="language-switch"
-		href={localizePath(stripLocale(page.url.pathname), locale)}
+		href={withBase(localizePath(stripLocale(withoutBase(page.url.pathname)), locale))}
 		hreflang={locale}
 		lang={locale}
 		title={localeDetails[locale].name}

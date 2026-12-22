@@ -1,8 +1,11 @@
 import type { RequestHandler } from './$types';
 import { site } from '#lib/data/site';
+import { withBase } from '#lib/utils/paths';
+
+export const prerender = true;
 
 export const GET: RequestHandler = ({ url }) => {
-	const origin = url.origin;
+	const root = url.origin + withBase('');
 	const install = site.installCommand;
 
 	const body = `# reasonBoard
@@ -60,16 +63,16 @@ Requirements: Node.js 20 or later, and an MCP client with stdio support.
 
 ## Links
 
-- [Homepage](${origin}/)
-- [How it works](${origin}/#how-it-works)
-- [The decision page](${origin}/#the-page)
-- [Deep dives](${origin}/#deep-dives)
-- [Guide](${origin}/guide)
-- [Quick start](${origin}/#quick-start)
-- [FAQ](${origin}/#faq)
-- [Homepage in Spanish](${origin}/es)
-- [Guide in Spanish](${origin}/es/guide)
-- [Sitemap](${origin}/sitemap.xml)
+- [Homepage](${root}/)
+- [How it works](${root}/#how-it-works)
+- [The decision page](${root}/#the-page)
+- [Deep dives](${root}/#deep-dives)
+- [Guide](${root}/guide)
+- [Quick start](${root}/#quick-start)
+- [FAQ](${root}/#faq)
+- [Homepage in Spanish](${root}/es)
+- [Guide in Spanish](${root}/es/guide)
+- [Sitemap](${root}/sitemap.xml)
 `;
 
 	return new Response(body, {

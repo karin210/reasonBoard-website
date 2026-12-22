@@ -2,6 +2,7 @@
 	import Logo from './Logo.svelte';
 	import { site } from '#lib/data/site';
 	import { i18n } from '#lib/i18n';
+	import { withBase } from '#lib/utils/paths';
 
 	const t = $derived(i18n.messages.footer);
 </script>
@@ -35,8 +36,8 @@
 			<ul>
 				<li><a href={i18n.href('/#quick-start')}>{t.quickStart}</a></li>
 				<li><a href={i18n.href('/#faq')}>{t.faq}</a></li>
-				<li><a href="/llms.txt">llms.txt</a></li>
-				<li><a href="/sitemap.xml">{t.sitemap}</a></li>
+				<li><a href={withBase('/llms.txt')}>llms.txt</a></li>
+				<li><a href={withBase('/sitemap.xml')}>{t.sitemap}</a></li>
 			</ul>
 		</nav>
 	</div>

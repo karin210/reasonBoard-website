@@ -35,6 +35,7 @@ The public site for [reasonBoard](https://github.com/karin210/reasonboard): a Sv
 | `src/params.ts`, `src/hooks.server.ts` | Which `[[lang]]` values are valid, and `<html lang>` |
 | `src/lib/data/` | Page copy, FAQ, features, block kinds, steps, principles, demo decision |
 | `src/lib/utils/decision.ts` | Fit score, best-score and tone helpers for the demo |
+| `src/lib/utils/paths.ts` | Adds and removes the base path the site is served from |
 | `src/styles/app.css` | Design tokens, light/dark themes, resets, buttons, badges |
 | `static/og.png` | 1200×630 social preview image |
 | `src/lib/assets/` | Logo (original PNG, SVG mark for light and dark backgrounds) and favicon |
@@ -50,7 +51,7 @@ English is the default and has no URL prefix; Spanish lives under `/es`. The URL
 - Short interface text: `src/lib/i18n/messages/en.ts` and `es.ts`. `Messages` is inferred from `en.ts`, so a key missing from `es.ts` fails `npm run check`. `RichText.svelte` renders `` `code` `` and `**bold**` in them.
 - Lists (FAQ, features, steps...): `src/lib/data/`, as `Record<Locale, ...>`.
 - Guide sections: both languages sit in the same component, in an `{#if i18n.locale === 'es'}` block. The type check can't compare these, so edit both.
-- Internal links go through `i18n.href('/guide')`, so they keep the current language.
+- Internal links go through `i18n.href('/guide')`, so they keep the current language and the base path.
 - `i18n.locale` and `i18n.messages` change without remounting components: read them in the template or in `$derived`.
 - The guide keeps reasonBoard's own labels (**Stop task**, **Dive into →**) in English, because its interface is in English.
 
@@ -65,8 +66,17 @@ English is the default and has no URL prefix; Spanish lives under `/es`. The URL
 
 ## Deployment
 
-`vite.config.ts` uses `@sveltejs/adapter-auto`; add the adapter for your target host when you deploy. Canonical URLs, Open Graph tags, `robots.txt`, `sitemap.xml` and `llms.txt` are built from the request origin, so no production domain is hardcoded. Behind a reverse proxy, configure your adapter's public origin (for example `ORIGIN` with `adapter-node`) so those URLs use the public scheme and host.
+Pushing to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, **Pages → Source** must be **GitHub Actions**.
+
+The build is fully static (`@sveltejs/adapter-static`): pages, `robots.txt`, `sitemap.xml` and `llms.txt` are generated once, and `404.html` handles unknown URLs. Two environment variables set its address, and the workflow fills both from the Pages settings, so a custom domain set there needs no code change:
+
+| Variable | Example | Without it |
+| --- | --- | --- |
+| `BASE_PATH` | `/reasonBoard-website` | The site expects to be at the domain root |
+| `SITE_ORIGIN` | `https://karin210.github.io` | Canonical URLs, Open Graph tags, `sitemap.xml` and `llms.txt` use a placeholder origin |
+
+Internal URLs must include the base path: use `i18n.href()`, or `withBase()` from `src/lib/utils/paths.ts` for files such as `/llms.txt`.
 
 ## SEO and AI discoverability
 
-The homepage is server-rendered. `Seo.svelte` outputs the title, description, canonical URL, Open Graph/Twitter tags and JSON-LD (`WebSite`, `SoftwareApplication`, `FAQPage`). `robots.txt` explicitly allows major AI crawlers, `sitemap.xml` lists every page in every language with its `hreflang` alternates (also in each page's `<head>`), and `llms.txt` (English only) summarises the product, tools, install steps, privacy limits and links.
+Every page is prerendered to HTML. `Seo.svelte` outputs the title, description, canonical URL, Open Graph/Twitter tags and JSON-LD (`WebSite`, `SoftwareApplication`, `FAQPage`). `robots.txt` explicitly allows major AI crawlers, `sitemap.xml` lists every page in every language with its `hreflang` alternates (also in each page's `<head>`), and `llms.txt` (English only) summarises the product, tools, install steps, privacy limits and links.

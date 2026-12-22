@@ -12,6 +12,7 @@
 	import { features } from '#lib/data/features';
 	import { faqItems } from '#lib/data/faq';
 	import { i18n } from '#lib/i18n';
+	import { withBase, withoutBase } from '#lib/utils/paths';
 
 	let {
 		title,
@@ -27,7 +28,7 @@
 	const canonical = $derived(`${origin}${page.url.pathname}`);
 	const home = $derived(`${origin}${i18n.href('/')}`);
 	const t = $derived(i18n.messages.site);
-	const ogImage = $derived(`${origin}/og.png`);
+	const ogImage = $derived(`${origin}${withBase('/og.png')}`);
 	const ogImageAlt = $derived(`${site.name} — ${t.tagline}`);
 
 	const jsonLd = $derived(
@@ -71,7 +72,8 @@
 	);
 
 	function alternateUrl(locale: Locale): string {
-		return `${origin}${localizePath(stripLocale(page.url.pathname), locale)}`;
+		const path = localizePath(stripLocale(withoutBase(page.url.pathname)), locale);
+		return `${origin}${withBase(path)}`;
 	}
 </script>
 

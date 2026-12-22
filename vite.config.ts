@@ -1,4 +1,5 @@
-import adapter from '@sveltejs/adapter-auto';
+import process from 'node:process';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -11,10 +12,16 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter()
+			// GitHub Pages serves 404.html for any URL without a file.
+			adapter: adapter({ fallback: '404.html' }),
+
+			// The deploy workflow sets both from the repository's Pages settings.
+			paths: {
+				base: (process.env.BASE_PATH ?? '') as '' | `/${string}`,
+				origin: process.env.SITE_ORIGIN || undefined,
+				// Links are compared and joined as full paths (src/lib/utils/paths.ts).
+				relative: false
+			}
 		})
 	]
 });

@@ -1,10 +1,13 @@
 import type { RequestHandler } from './$types';
 import { defaultLocale, locales, localizePath, type Locale } from '#lib/i18n/locales';
+import { withBase } from '#lib/utils/paths';
 
 const paths = ['/', '/guide'];
 
+export const prerender = true;
+
 export const GET: RequestHandler = ({ url }) => {
-	const href = (path: string, locale: Locale) => new URL(localizePath(path, locale), url.origin).href;
+	const href = (path: string, locale: Locale) => url.origin + withBase(localizePath(path, locale));
 	const alternate = (hreflang: string, target: string) =>
 		`\t\t<xhtml:link rel="alternate" hreflang="${hreflang}" href="${target}"/>`;
 
