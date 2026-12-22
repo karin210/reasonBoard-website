@@ -6,7 +6,7 @@
 <GuideSection id="top-bar">
 	{#if i18n.locale === 'es'}
 		<div class="guide-prose">
-			<h3>El indicador de estado</h3>
+			<h3 id="status-pill">El indicador de estado</h3>
 			<p>Muestra la conexión del agente con la página, con un punto de color:</p>
 			<ul>
 				<li>
@@ -15,7 +15,7 @@
 					regresiva.
 				</li>
 				<li>
-					<strong>Agent connected · answering…</strong> o <strong>working…</strong> (azul): está ocupado
+					<strong>Agent connected · answering…</strong> o <strong>working…</strong> (gris): está ocupado
 					con algo de la página.
 				</li>
 				<li>
@@ -34,7 +34,7 @@
 				</li>
 			</ul>
 
-			<h3>Linked editor: elige tu editor</h3>
+			<h3 id="linked-editor">Linked editor: elige tu editor</h3>
 			<p>
 				<strong>Linked editor</strong> define en qué editor se abren las
 				<a href="#project-references">referencias del proyecto</a> de la página: Zed, VS Code, Cursor,
@@ -49,7 +49,7 @@
 				sobre <code>REASONBOARD_EDITOR</code> hasta que se reinicie el servidor MCP.
 			</p>
 
-			<h3>Stop task: termina la tarea completa</h3>
+			<h3 id="stop-task">Stop task: termina la tarea completa</h3>
 			<p>
 				<strong>Stop task</strong> le indica al agente que deje de trabajar en toda la tarea, no solo en
 				esta decisión. Requiere dos clics: el primero pone el botón en rojo y cambia su texto a
@@ -64,7 +64,7 @@
 		</div>
 	{:else}
 		<div class="guide-prose">
-			<h3>The status pill</h3>
+			<h3 id="status-pill">The status pill</h3>
 			<p>The pill shows the agent’s connection to the page, with a coloured dot:</p>
 			<ul>
 				<li>
@@ -72,7 +72,7 @@
 					decision. If a timeout is set with <code>REASONBOARD_TIMEOUT_MS</code>, a countdown follows.
 				</li>
 				<li>
-					<strong>Agent connected · answering…</strong> or <strong>working…</strong> (blue): it is busy
+					<strong>Agent connected · answering…</strong> or <strong>working…</strong> (grey): it is busy
 					with something from the page.
 				</li>
 				<li>
@@ -91,7 +91,7 @@
 				</li>
 			</ul>
 
-			<h3>Linked editor: choose your editor</h3>
+			<h3 id="linked-editor">Linked editor: choose your editor</h3>
 			<p>
 				<strong>Linked editor</strong> picks the editor that the page’s
 				<a href="#project-references">project references</a> open in: Zed, VS Code, Cursor, Windsurf,
@@ -104,7 +104,7 @@
 				the picker overrides <code>REASONBOARD_EDITOR</code> until the MCP server restarts.
 			</p>
 
-			<h3>Stop task: end the whole task</h3>
+			<h3 id="stop-task">Stop task: end the whole task</h3>
 			<p>
 				<strong>Stop task</strong> tells the agent to stop working on the whole task, not just this
 				decision. It takes two clicks: the first turns the button red and changes its label to

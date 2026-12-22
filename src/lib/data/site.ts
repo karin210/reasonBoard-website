@@ -5,6 +5,8 @@ export const site = {
 	version: '0.1.0-beta.1',
 	installCommand: 'npx reasonboard setup',
 	registerCommand: 'claude mcp add --scope user reasonboard -- npx -y reasonboard',
+	repositoryUrl: 'https://github.com/karin210/reasonboard',
+	packageUrl: 'https://www.npmjs.com/package/reasonboard',
 	themeColor: {
 		light: '#ffffff',
 		dark: '#12161e'

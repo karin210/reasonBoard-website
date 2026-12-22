@@ -2,6 +2,7 @@
 	import Icon from './Icon.svelte';
 	import Logo from './Logo.svelte';
 	import LanguageSwitch from './LanguageSwitch.svelte';
+	import ProjectLinks from './ProjectLinks.svelte';
 	import { siteNav } from '#lib/data/site';
 	import { i18n } from '#lib/i18n';
 
@@ -25,6 +26,9 @@
 		</nav>
 
 		<div class="header-actions">
+			<div class="header-links">
+				<ProjectLinks />
+			</div>
 			<LanguageSwitch />
 			<a class="btn btn-primary header-cta" href={i18n.href('/#quick-start')}>{t.install}</a>
 
@@ -50,6 +54,9 @@
 							</li>
 						</ul>
 					</nav>
+					<div class="mobile-menu-links">
+						<ProjectLinks labels />
+					</div>
 				</div>
 			</details>
 		</div>
@@ -173,6 +180,19 @@
 	.mobile-menu-panel a:hover {
 		background: var(--color-surface-soft);
 		color: var(--color-primary-text);
+	}
+
+	.mobile-menu-links {
+		margin-top: 0.5rem;
+		padding: 0.5rem 0.65rem 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	/* No room beside the full navigation; the footer and the mobile menu have these links too. */
+	@media (max-width: 68rem) {
+		.header-links {
+			display: none;
+		}
 	}
 
 	@media (max-width: 60rem) {

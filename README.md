@@ -38,7 +38,7 @@ The public site for [reasonBoard](https://github.com/karin210/reasonboard): a Sv
 | `src/lib/utils/paths.ts` | Adds and removes the base path the site is served from |
 | `src/styles/app.css` | Design tokens, light/dark themes, resets, buttons, badges |
 | `static/og.png` | 1200×630 social preview image |
-| `src/lib/assets/` | Logo (original PNG, SVG mark for light and dark backgrounds) and favicon |
+| `src/lib/assets/` | Logo (original PNG, SVG mark for light and dark backgrounds), favicon, and the GitHub and npm icons |
 | `src/lib/assets/example/` | Screenshots of the real decision view for the use case in "How it works" |
 | `docs/` | Brand brief and design decisions |
 
@@ -53,6 +53,7 @@ English is the default and has no URL prefix; Spanish lives under `/es`. The URL
 - Guide sections: both languages sit in the same component, in an `{#if i18n.locale === 'es'}` block. The type check can't compare these, so edit both.
 - Internal links go through `i18n.href('/guide')`, so they keep the current language and the base path.
 - `i18n.locale` and `i18n.messages` change without remounting components: read them in the template or in `$derived`.
+- reasonBoard's page links to anchors of the guide from its **?** buttons (`HELP` in the product repository's `ui/shared.js`): keep the `id`s of the guide's sections, headings and terms, or change both.
 - The guide keeps reasonBoard's own labels (**Stop task**, **Dive into →**) in English, because its interface is in English.
 
 ## Content rules

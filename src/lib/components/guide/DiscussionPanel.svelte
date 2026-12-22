@@ -22,7 +22,7 @@
 				preguntaste.
 			</p>
 
-			<h3>Los temas son pestañas</h3>
+			<h3 id="discussion-topics">Los temas son pestañas</h3>
 			<p>
 				Cada tema es su propio hilo. <strong>+ New topic</strong> crea uno y ofrece preguntas de ejemplo
 				basadas en tus opciones; en un análisis a fondo, tratan sobre esa opción.
@@ -125,7 +125,7 @@
 				you asked from.
 			</p>
 
-			<h3>Topics are tabs</h3>
+			<h3 id="discussion-topics">Topics are tabs</h3>
 			<p>
 				Each topic is its own thread. <strong>+ New topic</strong> starts one and offers example
 				questions built from your options; on a deep-dive page, they are about that option.

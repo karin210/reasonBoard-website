@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Logo from './Logo.svelte';
+	import ProjectLinks from './ProjectLinks.svelte';
 	import { site } from '#lib/data/site';
 	import { i18n } from '#lib/i18n';
 	import { withBase } from '#lib/utils/paths';
@@ -18,6 +19,9 @@
 			<p class="footer-note">
 				{t.note}
 			</p>
+			<div class="footer-links">
+				<ProjectLinks labels />
+			</div>
 		</div>
 
 		<nav class="footer-col" aria-labelledby="footer-product">
@@ -83,6 +87,10 @@
 		max-width: 32ch;
 		color: var(--color-muted);
 		font-size: var(--text-s);
+	}
+
+	.footer-links {
+		margin-top: var(--space-s);
 	}
 
 	.footer-col h2 {

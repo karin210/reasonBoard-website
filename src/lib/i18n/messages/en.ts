@@ -37,6 +37,10 @@ export const en = {
 		kind: 'MCP server for coding agents',
 		local: 'Runs locally on 127.0.0.1'
 	},
+	projectLinks: {
+		github: 'reasonBoard on GitHub',
+		npm: 'reasonBoard on npm'
+	},
 	scrollTop: 'Scroll to top',
 	copy: {
 		copy: 'Copy',

@@ -36,14 +36,14 @@
 				</figcaption>
 			</figure>
 			<dl class="guide-terms">
-				<div>
+				<div id="your-choice">
 					<dt>Your choice</dt>
 					<dd>
 						La opción que seleccionaste en una tarjeta; también puedes elegirla de la lista aquí. Hasta
 						entonces dice <em>Select an option</em>.
 					</dd>
 				</div>
-				<div>
+				<div id="confirm-decision">
 					<dt>Confirm decision</dt>
 					<dd>Registra tu elección. Está deshabilitado hasta que se selecciona una opción.</dd>
 				</div>
@@ -133,14 +133,14 @@
 				<figcaption>An illustrative decision bar, using the example decision from the demo.</figcaption>
 			</figure>
 			<dl class="guide-terms">
-				<div>
+				<div id="your-choice">
 					<dt>Your choice</dt>
 					<dd>
 						The option you selected on a card, or pick one from the list here. Until then it says
 						<em>Select an option</em>.
 					</dd>
 				</div>
-				<div>
+				<div id="confirm-decision">
 					<dt>Confirm decision</dt>
 					<dd>Records your choice. It stays disabled until an option is selected.</dd>
 				</div>

@@ -39,6 +39,10 @@ export const es: Messages = {
 		kind: 'Servidor MCP para agentes de programación',
 		local: 'Se ejecuta localmente en 127.0.0.1'
 	},
+	projectLinks: {
+		github: 'reasonBoard en GitHub',
+		npm: 'reasonBoard en npm'
+	},
 	scrollTop: 'Volver arriba',
 	copy: {
 		copy: 'Copiar',
