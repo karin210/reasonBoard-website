@@ -66,9 +66,9 @@ export const es: Messages = {
 		quickStart: 'Inicio rápido'
 	},
 	hero: {
-		title: 'Mira cada opción.',
-		titleStrong: 'Elige el camino.',
-		lede: 'reasonBoard es un servidor MCP para agentes de programación. Pregúntale al tuyo “¿X o Y?” y modelará la decisión como una página en tu navegador: las opciones, sus ventajas y desventajas, una comparación ponderada y lo que cada una cambia en tu arquitectura. Tú eliges y el agente continúa.',
+		title: 'Visualiza decisiones de software.',
+		titleStrong: 'Entiende más rápido.',
+		lede: 'Un servidor MCP que modela tus decisiones de ingeniería de software. En lugar de responder con un muro de texto, tu agente de programación te muestra lo que quieres saber: opciones lado a lado, puntuaciones ponderadas y diagramas de arquitectura, en una página cómoda de explorar.',
 		install: 'Instalar reasonBoard',
 		how: 'Ver cómo funciona',
 		facts: {

@@ -49,10 +49,12 @@
 
 	.hero-copy {
 		max-width: 40rem;
+		container-type: inline-size;
 	}
 
 	.hero h1 {
-		font-size: var(--text-4xl);
+		/* Sized to the column, so the headline takes three lines at most in both languages. */
+		font-size: min(var(--text-4xl), 10.2cqi);
 	}
 
 	.hero h1 span,
