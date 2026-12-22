@@ -1,0 +1,79 @@
+import type { RequestHandler } from './$types';
+import { site } from '#lib/data/site';
+
+export const GET: RequestHandler = ({ url }) => {
+	const origin = url.origin;
+	const install = site.installCommand;
+
+	const body = `# reasonBoard
+
+> reasonBoard is a local MCP server for AI coding agents. It turns a project decision into an interactive browser page — option cards, weighted comparison, architecture diagrams and discussion — and returns the developer's click to the agent in the same turn.
+
+reasonBoard runs on the developer's machine and binds to 127.0.0.1. It is not a cloud service and has no account.
+
+## What reasonBoard does
+
+- Turns a trade-off into 2–6 option cards with pros, cons, effort, risk, reversibility and a weighted fit score.
+- Compares options against weighted criteria in a matrix. The recommendation is shown, never preselected.
+- Draws the architecture changes an option adds, modifies or removes.
+- Lets the developer discuss options with the agent in a panel beside the decision.
+- Opens a deep dive per option, composed from 16 block kinds: impact, metrics, chart, graph, tree, sequence, entities, table, timeline, risks, files, code, wireframes, steps, areas and text.
+- Returns the click as the tool result, so the agent continues in the same turn.
+
+## Tools
+
+- \`request_decision\` — opens a decision page and waits for the developer, about 45 seconds per call.
+- \`continue_decision\` — answers discussion, revises or adds options. It cannot choose an option.
+- \`wait_decision\` — keeps waiting on an open decision.
+- \`close_decision\` — records a choice the developer made in the agent's chat, after they confirm it.
+- \`get_block_catalog\` — returns the block formats available to the decision page and deep dives.
+
+## Install
+
+\`\`\`sh
+${install}
+\`\`\`
+
+It finds the coding agents on the machine, shows what it would change and asks before registering reasonBoard and allowing its tools. It covers Claude Code, Codex, Cursor, OpenCode, Antigravity CLI, Gemini CLI, Cline CLI and Zed.
+
+To register it by hand, use \`npx -y reasonboard\` as the server command. In Claude Code:
+
+\`\`\`sh
+${site.registerCommand}
+\`\`\`
+
+Requirements: Node.js 20 or later, and an MCP client with stdio support.
+
+## Privacy
+
+- The decision page is served from 127.0.0.1 behind a per-decision secret token.
+- Decisions live in memory; the server writes nothing to disk. Only the \`setup\` and \`allow\` commands edit agent settings.
+- Agent-provided text is rendered as text, not HTML.
+- Deep-dive file reads refuse secrets such as \`.env\` files and serve only the exact files listed.
+- The site and the decision page have no CDN, no analytics and no third-party scripts.
+
+## Limits
+
+- No ADR file is written yet. The choice returns to the agent as the tool result; structured output and ADR generation are planned.
+- Public beta (${site.version}): the tools and settings may still change between versions.
+- There is no built-in timeout by default; set \`REASONBOARD_TIMEOUT_MS\` to add one.
+
+## Links
+
+- [Homepage](${origin}/)
+- [How it works](${origin}/#how-it-works)
+- [The decision page](${origin}/#the-page)
+- [Deep dives](${origin}/#deep-dives)
+- [Guide](${origin}/guide)
+- [Quick start](${origin}/#quick-start)
+- [FAQ](${origin}/#faq)
+- [Sitemap](${origin}/sitemap.xml)
+`;
+
+	return new Response(body, {
+		headers: {
+			'Content-Type': 'text/plain; charset=utf-8',
+			'Cache-Control': 'public, max-age=3600'
+		}
+	});
+};

@@ -1,0 +1,54 @@
+# reasonBoard website
+
+The public site for [reasonBoard](https://github.com/karin210/reasonboard): a SvelteKit landing page with a working demo of the decision page, an install walkthrough, and FAQ. reasonBoard is a local MCP server that turns a coding agent's project decision into an interactive browser page and returns the developer's click in the same turn.
+
+## Stack
+
+- SvelteKit 3, Svelte 5, Vite 8, TypeScript 6
+- Self-hosted variable fonts: Space Grotesk (headings) and JetBrains Mono (code and labels)
+- Plain CSS with custom properties; no CSS framework, no client-side data fetching
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the dev server |
+| `npm run check` | Run `svelte-kit sync` and `svelte-check` |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview the production build |
+
+## Where things live
+
+| Path | What it holds |
+| --- | --- |
+| `src/routes/+layout.svelte` | Fonts, global CSS, skip link, header, main, footer |
+| `src/routes/+page.svelte` | Homepage composition, in section order |
+| `src/routes/+error.svelte` | 404 and 500 page with `noindex` |
+| `src/routes/robots.txt/+server.ts` | Crawler policy, including explicit AI crawler allows |
+| `src/routes/sitemap.xml/+server.ts` | XML sitemap |
+| `src/routes/llms.txt/+server.ts` | Plain-text summary for AI agents |
+| `src/lib/components/homepage/` | Hero, interactive demo, section components and feature visuals |
+| `src/lib/components/global/` | Header, footer, SEO tags, icon set, code block, copy button |
+| `src/lib/data/` | Page copy, FAQ, features, block kinds, steps, principles, demo decision |
+| `src/lib/utils/decision.ts` | Fit score, best-score and tone helpers for the demo |
+| `src/styles/app.css` | Design tokens, light/dark themes, resets, buttons, badges |
+| `static/og.png` | 1200×630 social preview image |
+| `src/lib/assets/favicon.svg` | Favicon |
+
+Imports use `#lib/...` for `src/lib/...`. The mapping lives in `package.json` (`imports`) and `tsconfig.json` (`paths`); change both if you rename it.
+
+## Content rules
+
+- Keep claims accurate to reasonBoard today: it is a public beta on npm (`npx reasonboard setup`), it does not write ADRs or structured output yet, and a recommendation is never preselected.
+- Do not add invented customers, logos, counts, benchmarks, URLs or testimonials.
+- The zustand vs jotai decision in `src/lib/data/demo.ts` is an illustrative example, not a customer story.
+- Update `site.ts`, `faq.ts`, the section data and `llms.txt` together when reasonBoard's behavior changes.
+
+## Deployment
+
+`vite.config.ts` uses `@sveltejs/adapter-auto`; add the adapter for your target host when you deploy. Canonical URLs, Open Graph tags, `robots.txt`, `sitemap.xml` and `llms.txt` are built from the request origin, so no production domain is hardcoded. Behind a reverse proxy, configure your adapter's public origin (for example `ORIGIN` with `adapter-node`) so those URLs use the public scheme and host.
+
+## SEO and AI discoverability
+
+The homepage is server-rendered. `Seo.svelte` outputs the title, description, canonical URL, Open Graph/Twitter tags and JSON-LD (`WebSite`, `SoftwareApplication`, `FAQPage`). `robots.txt` explicitly allows major AI crawlers, `sitemap.xml` lists the homepage, and `llms.txt` summarises the product, tools, install steps, privacy limits and links.
