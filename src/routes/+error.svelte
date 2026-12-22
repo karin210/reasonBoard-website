@@ -16,8 +16,7 @@
 
 <section class="section error-section">
 	<div class="container error-inner">
-		<p class="eyebrow">Error {page.status}</p>
-		<h1>{isNotFound ? 'This page does not exist.' : 'Something went wrong.'}</h1>
+		<h1>{isNotFound ? 'Page not found' : 'Something went wrong'}</h1>
 		<p class="lede">
 			{isNotFound
 				? 'The link may be old, or the page may have moved. The homepage has everything about reasonBoard.'

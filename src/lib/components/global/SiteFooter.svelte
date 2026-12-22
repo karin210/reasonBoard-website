@@ -7,8 +7,8 @@
 	<div class="container footer-grid">
 		<div class="footer-brand">
 			<a class="brand" href="/">
-				<Logo size={26} />
-				<span>reasonBoard</span>
+				<Logo size={34} />
+				<span class="wordmark"><strong>reason</strong>Board</span>
 			</a>
 			<p class="footer-tagline">{site.tagline}</p>
 			<p class="footer-note">
@@ -23,7 +23,7 @@
 				<li><a href="/#the-page">The decision page</a></li>
 				<li><a href="/#deep-dives">Deep dives</a></li>
 				<li><a href="/guide">Guide</a></li>
-				<li><a href="/#principles">Three rules</a></li>
+				<li><a href="/#principles">Its three rules</a></li>
 			</ul>
 		</nav>
 
@@ -60,16 +60,16 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.6rem;
-		font-family: var(--font-display);
-		font-size: 1.1rem;
-		font-weight: 700;
+		font-family: var(--font-body);
+		font-size: 1.15rem;
+		font-weight: 400;
 		letter-spacing: -0.02em;
 		text-decoration: none;
 	}
 
 	.footer-tagline {
 		margin-top: var(--space-s);
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: var(--text-l);
 		font-weight: 600;
 	}
@@ -82,11 +82,8 @@
 	}
 
 	.footer-col h2 {
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: var(--color-muted);
 	}
 
@@ -106,7 +103,7 @@
 	}
 
 	.footer-col a:hover {
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}

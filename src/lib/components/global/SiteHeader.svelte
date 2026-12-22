@@ -9,8 +9,8 @@
 <header class="site-header">
 	<div class="container header-inner">
 		<a class="brand" href="/" aria-label="reasonBoard home">
-			<Logo size={28} />
-			<span>reasonBoard</span>
+			<Logo size={34} />
+			<span class="wordmark"><strong>reason</strong>Board</span>
 		</a>
 
 		<nav class="site-nav" aria-label="Main">
@@ -59,8 +59,6 @@
 		z-index: 50;
 		border-bottom: 1px solid var(--color-line);
 		background: var(--color-background);
-		background: color-mix(in srgb, var(--color-background) 88%, transparent);
-		backdrop-filter: blur(12px);
 	}
 
 	.header-inner {
@@ -75,15 +73,11 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.6rem;
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: 1.15rem;
-		font-weight: 700;
+		font-weight: 400;
 		letter-spacing: -0.02em;
 		text-decoration: none;
-	}
-
-	.brand:hover span {
-		color: var(--color-primary);
 	}
 
 	.site-nav ul {
@@ -142,7 +136,7 @@
 	}
 
 	.mobile-menu[open] summary {
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 		border-color: var(--color-primary);
 	}
 
@@ -152,10 +146,9 @@
 		top: calc(100% + 0.5rem);
 		min-width: 14rem;
 		padding: 0.5rem;
-		border: 1px solid var(--color-line);
+		border: 1.5px solid var(--color-frame);
 		border-radius: var(--radius-m);
 		background: var(--color-surface);
-		box-shadow: var(--shadow-md);
 	}
 
 	.mobile-menu-panel ul {
@@ -175,7 +168,7 @@
 
 	.mobile-menu-panel a:hover {
 		background: var(--color-surface-soft);
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 	}
 
 	@media (max-width: 60rem) {

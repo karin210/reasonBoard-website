@@ -6,12 +6,11 @@
 <section class="hero">
 	<div class="container hero-grid">
 		<div class="hero-copy">
-			<p class="eyebrow">MCP server for coding agents</p>
-			<h1>Decisions you can <span class="hero-highlight">see and click</span>.</h1>
+			<h1><span>See every option.</span> <strong>Choose the path.</strong></h1>
 			<p class="hero-lede">
-				reasonBoard turns a trade-off your coding agent is stuck on into an interactive page in your
-				browser: option cards, a weighted comparison, architecture diagrams and a discussion
-				panel. You click; the agent gets your answer in the same turn.
+				reasonBoard is an MCP server for coding agents. Ask yours “X or Y?” and it models the
+				decision as a page in your browser: the options, their trade-offs, a weighted comparison and
+				what each one changes in your architecture. You choose, and the agent carries on.
 			</p>
 			<div class="hero-actions">
 				<a class="btn btn-primary" href="#quick-start">
@@ -22,8 +21,8 @@
 			</div>
 			<ul class="hero-facts">
 				<li><Icon name="shield" size={16} /> Runs locally on 127.0.0.1</li>
-				<li><Icon name="lock" size={16} /> Nothing written to disk</li>
-				<li><Icon name="cursor" size={16} /> Your click decides</li>
+				<li><Icon name="lock" size={16} /> Decisions stay in memory</li>
+				<li><Icon name="cursor" size={16} /> Only you decide</li>
 			</ul>
 		</div>
 
@@ -39,26 +38,10 @@
 
 <style>
 	.hero {
-		position: relative;
-		overflow: clip;
-		padding-block: var(--space-2xl) var(--space-3xl);
-	}
-
-	.hero::before {
-		content: '';
-		position: absolute;
-		inset: -20% -10% auto auto;
-		width: min(60rem, 90vw);
-		aspect-ratio: 1;
-		background: radial-gradient(circle, var(--color-primary-soft), transparent 65%);
-		opacity: 0.9;
-		pointer-events: none;
-		z-index: 0;
+		padding-block: var(--space-xl) var(--space-2xl);
 	}
 
 	.hero-grid {
-		position: relative;
-		z-index: 1;
 		display: grid;
 		align-items: center;
 		gap: var(--space-xl);
@@ -69,15 +52,20 @@
 	}
 
 	.hero h1 {
-		margin-top: var(--space-2xs);
 		font-size: var(--text-4xl);
 	}
 
-	.hero-highlight {
-		color: var(--color-primary);
-		background-image: linear-gradient(transparent 66%, var(--color-primary-soft) 66%);
-		background-repeat: no-repeat;
-		padding-inline: 0.08em;
+	.hero h1 span,
+	.hero h1 strong {
+		display: block;
+	}
+
+	.hero h1 span {
+		font-weight: 400;
+	}
+
+	.hero h1 strong {
+		font-weight: 700;
 	}
 
 	.hero-lede {
@@ -113,7 +101,7 @@
 
 	.hero-facts :global(svg) {
 		flex: none;
-		color: var(--color-primary);
+		color: var(--color-ink);
 	}
 
 	.hero-demo {

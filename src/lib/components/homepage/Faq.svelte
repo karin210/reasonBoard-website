@@ -7,10 +7,8 @@
 <section id="faq" class="section">
 	<div class="container faq-grid">
 		<SectionHead
-			index="05"
-			eyebrow="FAQ"
-			title="The questions developers ask first."
-			lede="Short answers about privacy, timeouts, clients and what reasonBoard does not do yet."
+			title="Frequently asked questions"
+			lede="Privacy, timeouts, agents, and what reasonBoard doesn’t do yet."
 		/>
 
 		<div class="faq-list">
@@ -55,7 +53,7 @@
 		justify-content: space-between;
 		gap: var(--space-s);
 		padding-block: var(--space-s);
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: var(--text-l);
 		font-weight: 600;
 		line-height: 1.3;
@@ -74,7 +72,7 @@
 	}
 
 	.faq-item[open] summary :global(svg) {
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 		transform: rotate(45deg);
 	}
 

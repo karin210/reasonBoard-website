@@ -9,10 +9,8 @@
 		<div class="dive-grid">
 			<div class="dive-copy">
 				<SectionHead
-					index="03"
-					eyebrow="Deep dives"
-					title="Every option gets its own page."
-					lede="Open an option in its own tab and the agent breaks down what choosing it would mean for this project — mostly as charts and diagrams."
+					title="A deep dive for every option"
+					lede="Open an option in its own tab and the agent breaks down what choosing it would mean for this project, mostly as charts and diagrams."
 				/>
 
 				<ul class="dive-points">
@@ -43,7 +41,6 @@
 						<span class="dive-window-tag">Option 2 of 2</span>
 					</div>
 					<div class="dive-window-body">
-						<p class="dive-window-eyebrow">Option deep dive</p>
 						<h3>Migrate to jotai</h3>
 						<ul class="benefits">
 							<li>Atom-level re-renders</li>
@@ -91,8 +88,8 @@
 
 		<div class="block-kinds">
 			<div class="block-kinds-head">
-				<h3>Sixteen shapes, one catalog</h3>
-				<p>The agent picks the blocks that explain this decision. It does not fill a fixed template.</p>
+				<h3>The 16 block kinds</h3>
+				<p>The agent picks the ones that explain this decision.</p>
 			</div>
 			<ul class="block-grid">
 				{#each blockKindDetails as block (block.name)}
@@ -137,14 +134,13 @@
 	.dive-points :global(svg) {
 		flex: none;
 		margin-top: 0.15rem;
-		color: var(--color-good);
+		color: var(--color-ink);
 	}
 
 	.dive-window {
-		border: 1px solid var(--color-line-strong);
+		border: 1.5px solid var(--color-frame);
 		border-radius: var(--radius-l);
 		background: var(--color-surface);
-		box-shadow: var(--shadow-md);
 		overflow: hidden;
 	}
 
@@ -156,7 +152,6 @@
 		border-bottom: 1px solid var(--color-line);
 		background: var(--color-surface-soft);
 		color: var(--color-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 	}
 
@@ -170,21 +165,13 @@
 
 	.dive-window-tag {
 		margin-left: auto;
-		font-size: 0.6rem;
+		font-size: 0.72rem;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
 
 	.dive-window-body {
 		padding: var(--space-m);
-	}
-
-	.dive-window-eyebrow {
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	.dive-window-body h3 {
@@ -204,7 +191,7 @@
 	.benefits li {
 		padding: 0.2rem 0.55rem;
 		border: 1px solid var(--color-line);
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		color: var(--color-muted);
 		font-size: var(--text-xs);
 	}
@@ -218,10 +205,7 @@
 	.dive-block-title {
 		margin-bottom: 0.4rem;
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.72rem;
 	}
 
 	.metric-row {
@@ -238,7 +222,6 @@
 
 	.metric-values {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 	}
 
@@ -261,7 +244,7 @@
 		display: block;
 		width: var(--bar);
 		height: 0.35rem;
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		background: var(--color-line-strong);
 	}
 
@@ -360,23 +343,21 @@
 
 	.block-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-		gap: var(--space-xs);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 0 var(--space-m);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.block-grid li {
-		padding: 0.55rem 0.7rem;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-s);
-		background: var(--color-surface);
+		padding-block: 0.6rem;
+		border-top: 1px solid var(--color-line);
 	}
 
 	.block-grid strong {
 		display: block;
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: var(--text-s);
 	}
 

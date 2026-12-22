@@ -1,7 +1,6 @@
 <script lang="ts">
 	import CodeBlock from '#lib/components/global/CodeBlock.svelte';
 	import CopyButton from '#lib/components/global/CopyButton.svelte';
-	import Icon from '#lib/components/global/Icon.svelte';
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { site } from '#lib/data/site';
 
@@ -12,10 +11,8 @@
 <section id="quick-start" class="section">
 	<div class="container">
 		<SectionHead
-			index="04"
-			eyebrow="Quick start"
-			title="From install to your first decision."
-			lede="Set up your coding agents with one command, then ask for a decision in any project."
+			title="Set it up with one command"
+			lede="Then ask your agent for a decision, in any project."
 		/>
 
 		<div class="quickstart-grid">
@@ -87,7 +84,7 @@
 				</div>
 
 				<div class="aside-card aside-card-quiet">
-					<p class="aside-kicker">Other MCP clients</p>
+					<h3>Which agents it covers</h3>
 					<p>
 						Setup covers Claude Code, Codex, Cursor, OpenCode, Antigravity CLI, Gemini CLI, Cline CLI
 						and Zed. In any other client with stdio support, such as VS Code or Windsurf, register
@@ -96,12 +93,11 @@
 				</div>
 
 				<div class="aside-card aside-card-quiet">
-					<p class="aside-kicker">No cloud, no account</p>
+					<h3>No cloud, no account</h3>
 					<p>
 						The page is served from <code>127.0.0.1</code>, behind a secret token per decision.
-						Nothing is written to disk.
+						Decisions live in memory only.
 					</p>
-					<p class="aside-icon"><Icon name="lock" size={18} /> Local by design</p>
 				</div>
 			</aside>
 		</div>
@@ -139,11 +135,10 @@
 		place-items: center;
 		width: 2rem;
 		height: 2rem;
-		border: 1px solid var(--color-line-strong);
+		border: 1.5px solid var(--color-frame);
 		border-radius: 50%;
 		background: var(--color-surface);
-		color: var(--color-primary);
-		font-family: var(--font-mono);
+		color: var(--color-ink);
 		font-size: var(--text-xs);
 		font-weight: 700;
 	}
@@ -186,10 +181,7 @@
 
 	.prompt-label {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 	}
 
 	.prompt-card > p {
@@ -202,17 +194,14 @@
 	.quickstart-aside {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-s);
+		gap: var(--space-l);
 		min-width: 0;
 	}
 
 	.aside-card {
 		min-width: 0;
-		padding: var(--space-m);
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-l);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-sm);
+		padding-top: var(--space-s);
+		border-top: 1.5px solid var(--color-frame);
 	}
 
 	.aside-card h3 {
@@ -244,37 +233,10 @@
 		color: var(--color-ink);
 	}
 
-	.aside-card-quiet {
-		background: var(--color-surface-soft);
-		box-shadow: none;
-	}
-
 	.aside-card-quiet > p {
+		margin-top: 0.4rem;
 		color: var(--color-muted);
 		font-size: var(--text-s);
-	}
-
-	.aside-kicker {
-		margin-bottom: 0.35rem;
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.aside-icon {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		margin-top: var(--space-s);
-		color: var(--color-ink);
-		font-size: var(--text-s);
-		font-weight: 600;
-	}
-
-	.aside-icon :global(svg) {
-		color: var(--color-primary);
 	}
 
 	@media (min-width: 60rem) {

@@ -215,11 +215,8 @@
 		border-top: 0;
 		background: var(--color-surface-soft);
 		color: var(--color-ink);
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
 	}
 
 	.config-table td {

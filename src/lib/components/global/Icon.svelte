@@ -16,6 +16,8 @@
 >
 	{#if name === 'arrow-right'}
 		<path d="M5 12h14M13 6l6 6-6 6" />
+	{:else if name === 'arrow-up'}
+		<path d="M12 19V5M6 11l6-6 6 6" />
 	{:else if name === 'arrow-up-right'}
 		<path d="M7 17 17 7M9 7h8v8" />
 	{:else if name === 'check'}

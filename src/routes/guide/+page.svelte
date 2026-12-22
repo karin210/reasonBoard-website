@@ -22,8 +22,7 @@
 
 <section class="guide-hero">
 	<div class="container">
-		<p class="eyebrow">Guide</p>
-		<h1>How to use reasonBoard, from prompt to click.</h1>
+		<h1>How to use reasonBoard</h1>
 		<p class="lede">
 			A practical tour of the page reasonBoard opens in your browser and the tools behind it: how to read
 			the options, open your editor from a reference, ask the agent questions, export a section as an
@@ -46,8 +45,7 @@
 			{#each guideSections as section (section.id)}
 				<li>
 					<a href={`#${section.id}`}>
-						<span class="guide-toc-num">{section.index}</span>
-						<span>{section.eyebrow}</span>
+						{section.title}
 					</a>
 				</li>
 			{/each}
@@ -67,8 +65,7 @@
 		<PrivacySecurity />
 
 		<aside class="guide-extra" aria-labelledby="guide-extra-h">
-			<p class="eyebrow">Also on the page</p>
-			<h2 id="guide-extra-h">Save any section as an image.</h2>
+			<h2 id="guide-extra-h">Save any section as an image</h2>
 			<p>
 				Point at a section or a block and two buttons appear next to its title:
 				<strong>Copy as image</strong> puts a PNG on the clipboard and <strong>Download PNG</strong>
@@ -104,6 +101,7 @@
 
 	.guide-layout {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-l);
 		padding-bottom: var(--space-2xl);
 	}
@@ -119,11 +117,8 @@
 	.guide-toc-title {
 		margin-bottom: 0.35rem;
 		color: var(--color-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	.guide-toc ol {
@@ -136,9 +131,7 @@
 	}
 
 	.guide-toc a {
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
+		display: block;
 		padding: 0.3rem 0.4rem;
 		border-radius: var(--radius-xs);
 		color: var(--color-muted);
@@ -149,15 +142,7 @@
 
 	.guide-toc a:hover {
 		background: var(--color-surface-soft);
-		color: var(--color-primary);
-	}
-
-	.guide-toc-num {
-		flex: none;
-		color: var(--color-faint);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 600;
+		color: var(--color-primary-text);
 	}
 
 	.guide-extra {
@@ -168,15 +153,11 @@
 		background: var(--color-surface-soft);
 	}
 
-	.guide-extra .eyebrow {
-		margin-bottom: 0.3rem;
-	}
-
 	.guide-extra h2 {
 		font-size: var(--text-l);
 	}
 
-	.guide-extra p:not(.eyebrow) {
+	.guide-extra p {
 		margin-top: 0.4rem;
 		color: var(--color-muted);
 		font-size: var(--text-s);

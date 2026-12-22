@@ -7,21 +7,19 @@
 <section id="the-page" class="section">
 	<div class="container">
 		<SectionHead
-			index="02"
-			eyebrow="The decision page"
-			title="One page, built for deciding."
-			lede="Option cards, a weighted matrix, diagrams of what changes, a discussion panel and deep dives. Everything the agent sends is validated before it reaches the page."
+			title="What the decision page shows"
+			lede="Everything the agent sends is validated before it reaches the page."
 		/>
 
 		<div class="feature-grid">
 			{#each features as feature (feature.id)}
-				<article class="feature-card">
-					<div class="feature-visual">
-						<FeatureVisual kind={feature.visual} />
-					</div>
+				<article class="feature" data-feature={feature.id}>
 					<div class="feature-copy">
 						<h3>{feature.title}</h3>
 						<p>{feature.body}</p>
+					</div>
+					<div class="feature-visual">
+						<FeatureVisual kind={feature.visual} />
 					</div>
 				</article>
 			{/each}
@@ -32,39 +30,68 @@
 <style>
 	.feature-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-		gap: var(--space-m);
+		gap: var(--space-xl) var(--space-l);
 	}
 
-	.feature-card {
+	.feature {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-s);
-		padding: var(--space-m);
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-l);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-sm);
+		gap: var(--space-m);
+		min-width: 0;
+		padding-top: var(--space-s);
+		border-top: 1.5px solid var(--color-frame);
 	}
 
 	.feature-visual {
 		display: flex;
+		flex: 1;
 		align-items: center;
 		justify-content: center;
-		min-height: 12rem;
-		padding: var(--space-s);
-		border: 1px solid var(--color-line);
+		min-width: 0;
+		padding: var(--space-m);
 		border-radius: var(--radius-m);
 		background: var(--color-surface-soft);
 	}
 
+	.feature-visual :global(.visual) {
+		max-width: 30rem;
+	}
+
 	.feature-copy h3 {
-		font-size: var(--text-l);
+		font-size: var(--text-xl);
 	}
 
 	.feature-copy p {
-		margin-top: 0.35rem;
+		margin-top: 0.5rem;
+		max-width: 56ch;
 		color: var(--color-muted);
-		font-size: var(--text-s);
+		font-size: var(--text-m);
+	}
+
+	@media (min-width: 60rem) {
+		.feature-grid {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+
+		.feature {
+			grid-column: span 5;
+		}
+
+		.feature[data-feature='diagram'],
+		.feature[data-feature='discussion'] {
+			grid-column: span 7;
+		}
+
+		.feature[data-feature='matrix'],
+		.feature[data-feature='local'] {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: var(--space-l);
+		}
+
+		.feature[data-feature='matrix'] :global(.visual) {
+			max-width: 36rem;
+		}
 	}
 </style>

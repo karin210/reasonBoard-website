@@ -9,11 +9,6 @@
 
 <section {id} class="guide-section">
 	<header class="guide-section-head">
-		<p class="eyebrow">
-			<span class="eyebrow-num">{section.index}</span>
-			<span class="eyebrow-sep" aria-hidden="true">/</span>
-			{section.eyebrow}
-		</p>
 		<h2>{section.title}</h2>
 		<p class="lede">{section.lede}</p>
 	</header>
@@ -38,14 +33,5 @@
 
 	.guide-section-head h2 {
 		font-size: var(--text-2xl);
-	}
-
-	.eyebrow-num {
-		color: var(--color-muted);
-		font-weight: 500;
-	}
-
-	.eyebrow-sep {
-		color: var(--color-faint);
 	}
 </style>

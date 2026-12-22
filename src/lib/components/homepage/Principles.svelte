@@ -5,14 +5,12 @@
 <section id="principles" class="principles">
 	<div class="container">
 		<div class="principles-head">
-			<p class="eyebrow">Three rules</p>
-			<h2>The page has one job: let you decide.</h2>
+			<h2>Three rules it always follows</h2>
 		</div>
 
 		<ol class="principle-list">
-			{#each principles as item, index}
+			{#each principles as item (item.title)}
 				<li>
-					<span class="principle-num">{String(index + 1).padStart(2, '0')}</span>
 					<h3>{item.title}</h3>
 					<p>{item.body}</p>
 				</li>
@@ -26,10 +24,6 @@
 		padding-block: var(--space-2xl);
 		background: var(--color-band-bg);
 		color: var(--color-band-ink);
-	}
-
-	.principles .eyebrow {
-		color: var(--color-band-accent);
 	}
 
 	.principles-head h2 {
@@ -49,12 +43,6 @@
 	.principle-list li {
 		padding-top: var(--space-s);
 		border-top: 1px solid var(--color-band-line);
-	}
-
-	.principle-num {
-		color: var(--color-band-accent);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
 	}
 
 	.principle-list h3 {

@@ -5,7 +5,7 @@ The public site for [reasonBoard](https://github.com/karin210/reasonboard): a Sv
 ## Stack
 
 - SvelteKit 3, Svelte 5, Vite 8, TypeScript 6
-- Self-hosted variable fonts: Space Grotesk (headings) and JetBrains Mono (code and labels)
+- Self-hosted variable fonts: Inter (headings and text) and JetBrains Mono (code)
 - Plain CSS with custom properties; no CSS framework, no client-side data fetching
 
 ## Commands
@@ -34,7 +34,8 @@ The public site for [reasonBoard](https://github.com/karin210/reasonboard): a Sv
 | `src/lib/utils/decision.ts` | Fit score, best-score and tone helpers for the demo |
 | `src/styles/app.css` | Design tokens, light/dark themes, resets, buttons, badges |
 | `static/og.png` | 1200×630 social preview image |
-| `src/lib/assets/favicon.svg` | Favicon |
+| `src/lib/assets/` | Logo (original PNG, SVG mark for light and dark backgrounds) and favicon |
+| `docs/` | Brand brief and design decisions |
 
 Imports use `#lib/...` for `src/lib/...`. The mapping lives in `package.json` (`imports`) and `tsconfig.json` (`paths`); change both if you rename it.
 

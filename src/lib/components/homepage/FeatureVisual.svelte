@@ -42,7 +42,7 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each demoDecision.criteria.slice(0, 3) as criterion (criterion.id)}
+				{#each demoDecision.criteria as criterion (criterion.id)}
 					<tr>
 						<th scope="row">
 							<span>{criterion.name}</span>
@@ -102,32 +102,32 @@
 			</defs>
 
 			<g class="edges">
-				<path class="edge edge-new" d="M112 105 C 155 105 175 62 228 52" marker-end="url(#reasonboard-arrow-new)" />
+				<path class="edge edge-new" d="M112 105 C 155 105 185 101 228 101" marker-end="url(#reasonboard-arrow-new)" />
 				<path class="edge edge-new" d="M112 105 C 155 105 175 140 228 155" marker-end="url(#reasonboard-arrow-new)" />
 				<path class="edge edge-new" d="M292 150 L 292 124" marker-end="url(#reasonboard-arrow-new)" />
 				<path class="edge edge-dropped" d="M112 105 C 155 105 175 32 228 30" marker-end="url(#reasonboard-arrow-dropped)" />
 			</g>
 
 			<g class="node node-unchanged" transform="translate(10 80)">
-				<rect width="102" height="50" rx="10" />
+				<rect width="102" height="50" rx="5" />
 				<text x="51" y="22" text-anchor="middle" class="name">~40</text>
 				<text x="51" y="36" text-anchor="middle" class="kind">components</text>
 			</g>
 
 			<g class="node node-removed" transform="translate(228 8)">
-				<rect width="112" height="44" rx="10" />
+				<rect width="112" height="44" rx="5" />
 				<text x="56" y="19" text-anchor="middle" class="name removed-name">cartStore</text>
 				<text x="56" y="33" text-anchor="middle" class="kind">removed</text>
 			</g>
 
 			<g class="node node-added" transform="translate(228 78)">
-				<rect width="122" height="46" rx="10" />
+				<rect width="122" height="46" rx="5" />
 				<text x="61" y="20" text-anchor="middle" class="name">cart atoms</text>
 				<text x="61" y="34" text-anchor="middle" class="kind">added</text>
 			</g>
 
 			<g class="node node-added" transform="translate(228 150)">
-				<rect width="122" height="46" rx="10" />
+				<rect width="122" height="46" rx="5" />
 				<text x="61" y="20" text-anchor="middle" class="name">cartTotalsAtom</text>
 				<text x="61" y="34" text-anchor="middle" class="kind">derived · added</text>
 			</g>
@@ -220,7 +220,6 @@
 		border: 1.5px solid var(--color-primary);
 		border-radius: var(--radius-m);
 		background: var(--color-surface);
-		box-shadow: 0 0 0 3px var(--color-primary-soft);
 	}
 
 	.mini-card-head {
@@ -228,7 +227,7 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.5rem;
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 	}
 
 	.mini-card-head strong {
@@ -237,7 +236,7 @@
 	}
 
 	.mini-fit {
-		color: var(--color-primary);
+		color: var(--color-ink);
 		font-size: var(--text-s);
 		font-weight: 700;
 	}
@@ -256,7 +255,7 @@
 
 	.mini-badges .badge {
 		padding: 0.1em 0.45em;
-		font-size: 0.62rem;
+		font-size: 0.72rem;
 	}
 
 	.mini-list {
@@ -292,11 +291,12 @@
 
 	.visual-matrix thead th {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
+		font-size: 0.72rem;
 		font-weight: 500;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+	}
+
+	.visual-matrix thead th:first-child {
+		text-align: left;
 	}
 
 	.visual-matrix tbody th {
@@ -308,8 +308,8 @@
 	.visual-matrix .weight {
 		display: block;
 		margin-top: 0.15rem;
-		color: var(--color-primary);
-		font-size: 0.55rem;
+		color: var(--color-muted);
+		font-size: 0.72rem;
 		letter-spacing: 0.08em;
 	}
 
@@ -322,9 +322,8 @@
 	}
 
 	.visual-matrix td.best .score {
-		color: var(--color-primary);
 		font-weight: 700;
-		box-shadow: inset 0 0 0 1.5px var(--color-primary);
+		box-shadow: inset 0 0 0 1.5px var(--color-frame);
 	}
 
 	.visual-matrix .fit-row th,
@@ -334,14 +333,11 @@
 
 	.visual-matrix .fit-row th {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: 0.72rem;
 	}
 
 	.visual-matrix .fit-row strong {
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: var(--text-s);
 	}
 
@@ -401,16 +397,13 @@
 
 	.visual-diagram .kind {
 		fill: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 7px;
-		letter-spacing: 0.04em;
+		font-size: 9px;
 	}
 
 	.diagram-note {
 		margin-top: 0.5rem;
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
+		font-size: 0.72rem;
 		text-align: center;
 	}
 
@@ -429,15 +422,14 @@
 		justify-content: space-between;
 		padding: 0.5rem 0.7rem;
 		border-bottom: 1px solid var(--color-line);
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: var(--text-xs);
 		font-weight: 600;
 	}
 
 	.chat-topics {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
+		font-size: 0.72rem;
 		font-weight: 400;
 	}
 
@@ -458,7 +450,7 @@
 
 	.bubble-dev {
 		align-self: flex-end;
-		background: var(--color-primary-soft);
+		border: 1px solid var(--color-line-strong);
 	}
 
 	.bubble-agent {
@@ -470,15 +462,14 @@
 		display: block;
 		margin-top: 0.2rem;
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.55rem;
+		font-size: 0.72rem;
 	}
 
 	.bubble code {
 		padding: 0 0.2em;
 		border-radius: 3px;
 		background: var(--color-surface);
-		color: var(--color-primary);
+		color: var(--color-ink);
 		font-size: 0.85em;
 	}
 
@@ -517,10 +508,8 @@
 	}
 
 	.dive-eyebrow {
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
-		letter-spacing: 0.04em;
+		color: var(--color-muted);
+		font-size: 0.72rem;
 	}
 
 	.dive-chips {
@@ -535,9 +524,9 @@
 	.dive-chips li {
 		padding: 0.15rem 0.4rem;
 		border: 1px solid var(--color-line);
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		color: var(--color-muted);
-		font-size: 0.6rem;
+		font-size: 0.72rem;
 	}
 
 	.dive-block {
@@ -548,10 +537,7 @@
 	.dive-block-title {
 		margin-bottom: 0.35rem;
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.72rem;
 	}
 
 	.metric + .metric {
@@ -568,8 +554,7 @@
 
 	.metric-values {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
+		font-size: 0.72rem;
 	}
 
 	.metric-values strong {
@@ -591,7 +576,7 @@
 		display: block;
 		width: var(--bar);
 		height: 0.3rem;
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		background: var(--color-line-strong);
 	}
 
@@ -615,7 +600,7 @@
 		background: var(--color-code-surface);
 		color: var(--color-code-ink);
 		font-family: var(--font-mono);
-		font-size: 0.65rem;
+		font-size: 0.72rem;
 		line-height: 1.7;
 	}
 
@@ -647,9 +632,8 @@
 	.local-facts li {
 		padding: 0.15rem 0.45rem;
 		border: 1px solid var(--color-line);
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
+		font-size: 0.72rem;
 	}
 </style>

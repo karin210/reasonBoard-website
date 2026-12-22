@@ -1,107 +1,191 @@
 <script lang="ts">
-	import Icon from '#lib/components/global/Icon.svelte';
 	import SectionHead from '#lib/components/global/SectionHead.svelte';
 	import { steps } from '#lib/data/how-it-works';
+
+	let route: HTMLDivElement | undefined = $state();
+	let drawState = $state<'idle' | 'waiting' | 'drawn'>('idle');
+
+	// The chosen route draws itself once, when it first scrolls into view.
+	$effect(() => {
+		if (!route || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					drawState = 'drawn';
+					observer.disconnect();
+				} else {
+					drawState = 'waiting';
+				}
+			},
+			{ threshold: 0.6 }
+		);
+
+		observer.observe(route);
+		return () => observer.disconnect();
+	});
 </script>
 
 <section id="how-it-works" class="section">
 	<div class="container">
 		<SectionHead
-			index="01"
-			eyebrow="The loop"
-			title="From a trade-off in chat to a click in your browser."
-			lede="reasonBoard does not decide for you, and it does not write another report. It puts the options where you can compare them, then returns one answer to the agent."
+			title="How a question becomes a decision"
+			lede="reasonBoard doesn’t decide for you. It puts the options where you can compare them, then returns one answer to the agent."
 		/>
 
-		<ol class="steps">
-			{#each steps as step}
-				<li class="step">
-					<span class="step-number">{step.number}</span>
-					<p class="step-tag">{step.tag}</p>
-					<h3>{step.title}</h3>
-					<p class="step-body">{step.body}</p>
-				</li>
-			{/each}
-		</ol>
+		<div class="route" bind:this={route} data-state={drawState}>
+			<svg class="route-map" viewBox="0 0 1000 200" aria-hidden="true" focusable="false">
+				<g class="route-lines">
+					<path d="M24 100H250" />
+					<path d="M274 100H500" />
+					<path d="M274 100H352Q362 100 369 107L425 163Q432 170 442 170H500" />
+				</g>
+				<g class="route-nodes">
+					<circle cx="12" cy="100" r="9" />
+					<circle cx="512" cy="100" r="9" />
+					<circle cx="512" cy="170" r="9" />
+				</g>
+				<g class="route-chosen">
+					<path
+						pathLength="1"
+						d="M274 100H352Q362 100 369 93L425 37Q432 30 442 30H500M524 30H602Q612 30 619 37L675 93Q682 100 692 100H750M774 100H1000"
+					/>
+					<circle cx="262" cy="100" r="9" />
+					<circle cx="512" cy="30" r="9" />
+					<circle cx="762" cy="100" r="9" />
+				</g>
+			</svg>
 
-		<div class="loop-note">
-			<Icon name="bolt" size={20} />
-			<p>
-				The agent waits while you read, so the decision comes back as a tool result —
-				not as another message you have to type.
-			</p>
+			<ol class="steps">
+				{#each steps as step (step.title)}
+					<li>
+						<h3>{step.title}</h3>
+						<p>{step.body}</p>
+					</li>
+				{/each}
+			</ol>
 		</div>
 	</div>
 </section>
 
 <style>
+	.route-map {
+		display: none;
+	}
+
+	.route-lines,
+	.route-nodes,
+	.route-chosen {
+		fill: none;
+		stroke-width: 5;
+		stroke-linejoin: round;
+	}
+
+	.route-lines,
+	.route-nodes {
+		stroke: var(--color-line-strong);
+	}
+
+	.route-chosen {
+		stroke: var(--color-primary);
+	}
+
 	.steps {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-		gap: var(--space-m);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.step {
+	.steps li {
 		position: relative;
-		padding: var(--space-m);
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-l);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-sm);
+		padding: 0 0 var(--space-l) 2.5rem;
 	}
 
-	.step-number {
-		display: inline-grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		margin-bottom: var(--space-s);
+	/* Small screens: the same route, drawn as a vertical line with a node per step. */
+	.steps li::before {
+		content: '';
+		position: absolute;
+		top: 0.2rem;
+		left: 0;
+		width: 1.1rem;
+		height: 1.1rem;
+		border: 4px solid var(--color-line-strong);
 		border-radius: 50%;
-		background: var(--color-primary-soft);
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 700;
 	}
 
-	.step-tag {
-		margin-bottom: 0.35rem;
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.02em;
-		overflow-wrap: anywhere;
+	.steps li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 1.3rem;
+		bottom: -0.2rem;
+		left: calc(0.55rem - 2px);
+		width: 4px;
+		background: var(--color-line-strong);
 	}
 
-	.step h3 {
+	.steps li:nth-child(n + 2)::before {
+		border-color: var(--color-primary);
+	}
+
+	.steps li:nth-child(n + 2)::after {
+		background: var(--color-primary);
+	}
+
+	.steps li:last-child {
+		padding-bottom: 0;
+	}
+
+	.steps h3 {
 		font-size: var(--text-l);
 	}
 
-	.step-body {
-		margin-top: 0.4rem;
+	.steps p {
+		margin-top: 0.45rem;
+		max-width: 46ch;
 		color: var(--color-muted);
 		font-size: var(--text-s);
 	}
 
-	.loop-note {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.6rem;
-		margin-top: var(--space-l);
-		padding: var(--space-s) var(--space-m);
-		border-left: 3px solid var(--color-primary);
-		border-radius: 0 var(--radius-s) var(--radius-s) 0;
-		background: var(--color-primary-soft);
-		color: var(--color-ink);
-		font-size: var(--text-s);
+	@media (min-width: 60rem) {
+		.route-map {
+			display: block;
+			width: 100%;
+			height: auto;
+			margin-bottom: var(--space-m);
+		}
+
+		.steps {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		.steps li {
+			padding: 0 var(--space-m) 0 0;
+		}
+
+		.steps li::before,
+		.steps li:not(:last-child)::after {
+			content: none;
+		}
+
+		.route[data-state='waiting'] .route-chosen path {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+		}
+
+		.route[data-state='drawn'] .route-chosen path {
+			stroke-dasharray: 1;
+			animation: draw-route 1.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+		}
 	}
 
-	.loop-note :global(svg) {
-		flex: none;
-		margin-top: 0.15rem;
-		color: var(--color-primary);
+	@keyframes draw-route {
+		from {
+			stroke-dashoffset: 1;
+		}
+
+		to {
+			stroke-dashoffset: 0;
+		}
 	}
 </style>

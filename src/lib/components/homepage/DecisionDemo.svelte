@@ -38,11 +38,11 @@
 	<div class="demo-chrome" aria-hidden="true">
 		<span class="demo-dots"><span></span><span></span><span></span></span>
 		<span class="demo-url">127.0.0.1/d/7f3a…</span>
-		<span class="demo-local">local</span>
+		<span class="demo-local">Local</span>
 	</div>
 
 	<div class="demo-topbar">
-		<span class="demo-brand"><Logo size={18} /> reasonBoard</span>
+		<span class="demo-brand"><Logo size={22} /> <span class="wordmark"><strong>reason</strong>Board</span></span>
 		<span class="demo-status"><span class="demo-status-dot"></span>Agent waiting for you</span>
 	</div>
 
@@ -119,10 +119,9 @@ option: {decidedOption.id}</code></pre>
 
 <style>
 	.demo-window {
-		border: 1px solid var(--color-line-strong);
+		border: 1.5px solid var(--color-frame);
 		border-radius: var(--radius-l);
 		background: var(--color-surface);
-		box-shadow: var(--shadow-lg);
 		overflow: hidden;
 	}
 
@@ -152,7 +151,7 @@ option: {decidedOption.id}</code></pre>
 		min-width: 0;
 		padding: 0.2rem 0.55rem;
 		border: 1px solid var(--color-line);
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		background: var(--color-surface);
 		color: var(--color-muted);
 		font-family: var(--font-mono);
@@ -165,17 +164,15 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-local {
 		padding: 0.12rem 0.4rem;
-		border: 1px solid color-mix(in srgb, var(--color-tertiary) 35%, transparent);
-		border-radius: 999px;
-		color: var(--color-tertiary);
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		border: 1px solid color-mix(in srgb, var(--color-line-strong) 100%, transparent);
+		border-radius: var(--radius-xs);
+		color: var(--color-muted);
+		font-size: 0.72rem;
 	}
 
 	.demo-topbar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-s);
@@ -187,9 +184,8 @@ option: {decidedOption.id}</code></pre>
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: 0.95rem;
-		font-weight: 700;
 		letter-spacing: -0.02em;
 	}
 
@@ -199,7 +195,7 @@ option: {decidedOption.id}</code></pre>
 		gap: 0.4rem;
 		padding: 0.2rem 0.55rem;
 		border: 1px solid var(--color-line);
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		color: var(--color-muted);
 		font-size: var(--text-xs);
 		white-space: nowrap;
@@ -210,25 +206,6 @@ option: {decidedOption.id}</code></pre>
 		height: 0.45rem;
 		border-radius: 50%;
 		background: var(--color-good);
-		box-shadow: 0 0 0 3px var(--color-good-soft);
-		animation: demo-pulse 2.8s ease-in-out infinite;
-	}
-
-	@keyframes demo-pulse {
-		0%,
-		100% {
-			box-shadow: 0 0 0 3px var(--color-good-soft);
-		}
-
-		50% {
-			box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-good) 18%, transparent);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.demo-status-dot {
-			animation: none;
-		}
 	}
 
 	.demo-body {
@@ -239,7 +216,7 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-body .eyebrow {
 		margin-bottom: 0.35rem;
-		font-size: 0.62rem;
+		font-size: 0.72rem;
 	}
 
 	.demo-title {
@@ -256,23 +233,19 @@ option: {decidedOption.id}</code></pre>
 	.demo-rec {
 		margin-top: var(--space-s);
 		padding: 0.6rem 0.75rem;
-		border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
 		border-radius: var(--radius-s);
-		background: var(--color-primary-soft);
+		background: var(--color-surface-soft);
 	}
 
 	.demo-rec-label {
-		color: var(--color-primary);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
+		color: var(--color-muted);
+		font-size: 0.72rem;
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	.demo-rec-choice {
 		margin-top: 0.1rem;
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: 0.9rem;
 		font-weight: 600;
 	}
@@ -305,7 +278,6 @@ option: {decidedOption.id}</code></pre>
 		cursor: pointer;
 		transition:
 			border-color 150ms ease,
-			box-shadow 150ms ease,
 			background-color 150ms ease;
 	}
 
@@ -320,7 +292,7 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-card.is-selected {
 		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px var(--color-primary-soft);
+		background: var(--color-primary-soft);
 	}
 
 	.demo-card:has(input:disabled) {
@@ -342,7 +314,7 @@ option: {decidedOption.id}</code></pre>
 	}
 
 	.demo-card-name {
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: 0.88rem;
 		font-weight: 600;
 		line-height: 1.25;
@@ -350,7 +322,7 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-card .tag {
 		padding: 0.16em 0.45em;
-		font-size: 0.62rem;
+		font-size: 0.72rem;
 	}
 
 	.demo-card-summary {
@@ -367,7 +339,7 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-badges .badge {
 		padding: 0.14em 0.45em;
-		font-size: 0.66rem;
+		font-size: 0.72rem;
 	}
 
 	.demo-fit {
@@ -384,7 +356,7 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-fit strong {
 		color: var(--color-ink);
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: 0.95rem;
 	}
 
@@ -408,10 +380,7 @@ option: {decidedOption.id}</code></pre>
 
 	.demo-choice span {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
-		font-size: 0.6rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.72rem;
 	}
 
 	.demo-choice output {
@@ -468,7 +437,7 @@ option: {decidedOption.id}</code></pre>
 		border-radius: var(--radius-s);
 		background: var(--color-code-surface);
 		color: var(--color-code-ink);
-		font-size: 0.68rem;
+		font-size: 0.72rem;
 		line-height: 1.5;
 		overflow-x: auto;
 	}
@@ -482,7 +451,7 @@ option: {decidedOption.id}</code></pre>
 		padding: 0.2rem;
 		border: 0;
 		background: none;
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 		font-size: var(--text-xs);
 		font-weight: 600;
 		text-decoration: underline;

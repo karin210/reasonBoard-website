@@ -121,7 +121,6 @@
 		border: 1px solid var(--color-line);
 		border-radius: var(--radius-l);
 		background: var(--color-surface);
-		box-shadow: var(--shadow-sm);
 	}
 
 	.bar-sample-body {
@@ -144,11 +143,8 @@
 
 	.bar-sample-choice span {
 		color: var(--color-muted);
-		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 	}
 
 	.bar-sample-choice strong {

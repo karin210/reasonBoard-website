@@ -15,7 +15,7 @@
 <Hero />
 <HowItWorks />
 <Features />
+<QuickStart />
 <DeepDives />
 <Principles />
-<QuickStart />
 <Faq />

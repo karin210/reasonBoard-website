@@ -99,7 +99,6 @@
 		border: 1px solid var(--color-line);
 		border-radius: var(--radius-l);
 		background: var(--color-surface);
-		box-shadow: var(--shadow-sm);
 	}
 
 	.card-sample-head {
@@ -140,7 +139,7 @@
 
 	.card-sample-fit strong {
 		color: var(--color-ink);
-		font-family: var(--font-display);
+		font-family: var(--font-body);
 		font-size: var(--text-l);
 	}
 
@@ -176,7 +175,7 @@
 		margin-top: var(--space-s);
 		padding-top: var(--space-s);
 		border-top: 1px solid var(--color-line);
-		color: var(--color-primary);
+		color: var(--color-primary-text);
 		font-size: var(--text-s);
 		font-weight: 600;
 	}
