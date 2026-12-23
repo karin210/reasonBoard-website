@@ -2,7 +2,7 @@ import type { Messages } from '#lib/i18n/messages/en';
 
 export const site = {
 	name: 'reasonBoard',
-	version: '0.1.0-beta.1',
+	version: '0.1.0-beta.4',
 	installCommand: 'npx reasonboard setup',
 	registerCommand: 'claude mcp add --scope user reasonboard -- npx -y reasonboard',
 	repositoryUrl: 'https://github.com/karin210/reasonboard',

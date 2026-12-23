@@ -18,9 +18,30 @@
 				Para preguntar por algo específico (una puntuación, un nodo del diagrama, un párrafo), usa el
 				botón de puntero junto a <strong>Send</strong>. Inicia el
 				<a href="#context-picker">selector de contexto</a>, y el agente sugiere dos preguntas sobre lo que
-				elegiste. También puedes pedir otro gráfico, diagrama o tabla: se agrega a la página desde la que
-				preguntaste.
+				elegiste.
 			</p>
+
+			<h3 id="components-on-demand">Componentes a pedido</h3>
+			<p>
+				La página no se limita a lo que el agente generó al principio. Si quieres ver un gráfico, un
+				diagrama o una tabla que no está, pídelo en el panel, por ejemplo: <em>“Muestra el tamaño del
+				bundle de cada opción en un gráfico”</em>. El agente lo agrega al final de la página desde la que
+				preguntaste, sea la de decisión o un análisis a fondo, con la etiqueta <strong>New</strong>.
+			</p>
+			<p>
+				También puedes ampliar un componente que ya existe. Por ejemplo, para agregar un criterio a una
+				tabla comparativa:
+			</p>
+			<ol>
+				<li>
+					Señala la tabla con el <a href="#context-picker">selector de contexto</a>. Su referencia
+					aparece en tu mensaje.
+				</li>
+				<li>
+					Pide lo que falta: <em>“Evalúa también cómo afecta cada opción a nuestras pruebas”</em>.
+				</li>
+				<li>El agente evalúa el criterio nuevo para cada opción y lo agrega a esa misma tabla.</li>
+			</ol>
 
 			<h3 id="discussion-topics">Los temas son pestañas</h3>
 			<p>
@@ -121,9 +142,28 @@
 				To ask about something specific — a score, a diagram node, a paragraph — use the pointer
 				button next to <strong>Send</strong>. It starts the
 				<a href="#context-picker">context picker</a>, and the agent suggests two questions about
-				what you picked. You can also ask for another chart, diagram or table: it is added to the page
-				you asked from.
+				what you picked.
 			</p>
+
+			<h3 id="components-on-demand">Components on demand</h3>
+			<p>
+				The page isn’t limited to what the agent generated at the start. If you want to see a chart, a
+				diagram or a table that isn’t there, ask for it in the panel, for example: <em>“Show the bundle
+				size of each option as a chart”</em>. The agent adds it to the end of the page you asked from,
+				the decision page or a deep dive, with a <strong>New</strong> tag.
+			</p>
+			<p>
+				You can also extend a component that already exists. For example, to add a criterion to a
+				comparison table:
+			</p>
+			<ol>
+				<li>
+					Point at the table with the <a href="#context-picker">context picker</a>. Its reference goes
+					into your message.
+				</li>
+				<li>Ask for what is missing: <em>“Also assess how each option affects our tests”</em>.</li>
+				<li>The agent assesses the new criterion for every option and adds it to that same table.</li>
+			</ol>
 
 			<h3 id="discussion-topics">Topics are tabs</h3>
 			<p>

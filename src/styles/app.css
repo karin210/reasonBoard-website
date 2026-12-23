@@ -18,6 +18,11 @@
 	--color-primary-text: #b03d05;
 	--color-primary-ink: #17171b;
 	--color-primary-soft: #fdeee5;
+	/* Blue is only the agent's recommendation, as in the app. Use -text for words on -soft. */
+	--color-rec: #1f57d6;
+	--color-rec-text: #1f57d6;
+	--color-rec-ink: #ffffff;
+	--color-rec-soft: #eaf1ff;
 	--color-good: #1b7434;
 	--color-good-soft: #e6f5ea;
 	--color-mid: #7d5800;
@@ -80,6 +85,9 @@
 		--color-primary-text: #ff8a4c;
 		--color-primary-ink: #12161e;
 		--color-primary-soft: #33201a;
+		--color-rec: #2f66e8;
+		--color-rec-text: #8fb1ff;
+		--color-rec-soft: #14233f;
 		--color-good: #5fd27a;
 		--color-good-soft: #162b20;
 		--color-mid: #f0c650;
@@ -364,6 +372,12 @@ h3[id] {
 	font-size: var(--text-xs);
 	font-weight: 600;
 	white-space: nowrap;
+}
+
+.tag-rec {
+	border-color: var(--color-rec);
+	background: var(--color-rec);
+	color: var(--color-rec-ink);
 }
 
 .codeblock {

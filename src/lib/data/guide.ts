@@ -11,7 +11,7 @@ export const guideSections: Record<Locale, GuideSectionMeta[]> = {
 		{
 			id: 'top-bar',
 			title: 'Top bar',
-			lede: 'Three controls sit in the top bar. The status pill tells you where the agent is; Linked editor chooses where project files open; Stop task ends the whole task.'
+			lede: 'The top bar tells you where the agent is, with the status pill, and lets you choose where project files open, with Linked editor. Docs opens this guide.'
 		},
 		{
 			id: 'project-references',
@@ -41,7 +41,7 @@ export const guideSections: Record<Locale, GuideSectionMeta[]> = {
 		{
 			id: 'decision-bar',
 			title: 'Decision bar and endings',
-			lede: 'The bar pinned at the bottom of every page holds your choice and Submit decision. Once you confirm, it tells you the agent has your answer.'
+			lede: 'The bar pinned at the bottom of every page holds your choice, an optional reason for it, and the buttons to submit the decision or stop the task. Once you confirm, the agent documents the decision and asks before it builds.'
 		},
 		{
 			id: 'mcp-tools',
@@ -63,7 +63,7 @@ export const guideSections: Record<Locale, GuideSectionMeta[]> = {
 		{
 			id: 'top-bar',
 			title: 'Barra superior',
-			lede: 'La barra superior tiene tres controles. El indicador de estado te dice qué está haciendo el agente; Linked editor elige dónde se abren los archivos del proyecto; Stop task termina la tarea completa.'
+			lede: 'La barra superior te dice qué está haciendo el agente, con el indicador de estado, y te deja elegir dónde se abren los archivos del proyecto, con Linked editor. Docs abre esta guía.'
 		},
 		{
 			id: 'project-references',
@@ -93,7 +93,7 @@ export const guideSections: Record<Locale, GuideSectionMeta[]> = {
 		{
 			id: 'decision-bar',
 			title: 'Barra de decisión y cierres',
-			lede: 'La barra fija en la parte inferior de cada página contiene tu elección y Submit decision. Cuando confirmas, te indica que el agente tiene tu respuesta.'
+			lede: 'La barra fija en la parte inferior de cada página contiene tu elección, una razón opcional y los botones para enviar la decisión o detener la tarea. Cuando confirmas, el agente documenta la decisión y pregunta antes de construir.'
 		},
 		{
 			id: 'mcp-tools',

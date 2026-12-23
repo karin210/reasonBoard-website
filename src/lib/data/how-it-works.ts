@@ -21,7 +21,7 @@ export const steps: Record<Locale, Step[]> = {
 		},
 		{
 			title: 'The agent carries on',
-			body: 'It was waiting while you read, so your choice comes back as its tool result. You don’t type a second prompt.'
+			body: 'It was waiting while you read, so your choice comes back as its tool result. It documents the decision in your project and, if your choice changes what you have today, asks before building.'
 		}
 	],
 	es: [
@@ -39,7 +39,7 @@ export const steps: Record<Locale, Step[]> = {
 		},
 		{
 			title: 'El agente continúa',
-			body: 'Estaba esperando mientras leías, así que tu elección le llega como resultado de la herramienta. No escribes un segundo prompt.'
+			body: 'Estaba esperando mientras leías, así que tu elección le llega como resultado de la herramienta. Documenta la decisión en tu proyecto y, si lo que elegiste cambia lo que tienes hoy, pregunta antes de construir.'
 		}
 	]
 };

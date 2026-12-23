@@ -54,11 +54,11 @@ English is the default and has no URL prefix; Spanish lives under `/es`. The URL
 - Internal links go through `i18n.href('/guide')`, so they keep the current language and the base path.
 - `i18n.locale` and `i18n.messages` change without remounting components: read them in the template or in `$derived`.
 - reasonBoard's page links to anchors of the guide from its **?** buttons (`HELP` in the product repository's `ui/shared.js`): keep the `id`s of the guide's sections, headings and terms, or change both.
-- The guide keeps reasonBoard's own labels (**Stop task**, **Dive into →**) in English, because its interface is in English.
+- The guide keeps reasonBoard's own labels (**Stop task**, **Dive into →**) in English, also in Spanish, where the app now translates them.
 
 ## Content rules
 
-- Keep claims accurate to reasonBoard today: it is a public beta on npm (`npx reasonboard setup`), it does not write ADRs or structured output yet, and a recommendation is never preselected.
+- Keep claims accurate to reasonBoard today: it is a public beta on npm (`npx reasonboard setup`), the agent, not reasonBoard, writes the decision records (ADRs), tool results are not structured output yet, and a recommendation is never preselected.
 - Do not add invented customers, logos, counts, benchmarks, URLs or testimonials.
 - The screenshots in "How it works" are captures of the real view, made from the product repository's `examples/monorepo-vs-split.json` in each language and colour scheme. Retake them when that interface changes; the terminal beside them is drawn in `UseCase.svelte`.
 - The zustand vs jotai decision in `src/lib/data/demo.ts` is an illustrative example, not a customer story.

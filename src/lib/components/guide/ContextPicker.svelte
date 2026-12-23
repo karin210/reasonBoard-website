@@ -121,6 +121,10 @@
 				varias, y borrar una línea <code>Reference: #N</code> deja fuera esa referencia. Pasa el puntero
 				sobre una para resaltar a qué apunta en la página.
 			</p>
+			<p>
+				Una referencia también sirve para pedir cambios: señala una tabla y pide otro criterio para
+				ampliarla. Mira <a href="#components-on-demand">Componentes a pedido</a>.
+			</p>
 
 			<h3>Límites</h3>
 			<dl class="guide-terms">
@@ -250,6 +254,10 @@
 				selected tab, a table’s row and column headers, a diagram node’s name. The text is cut at 300
 				characters. You can add several, and deleting a <code>Reference: #N</code> line leaves that
 				reference out. Hover one to highlight what it points at on the page.
+			</p>
+			<p>
+				A reference also works for requesting changes: point at a table and ask for another criterion to
+				extend it. See <a href="#components-on-demand">Components on demand</a>.
 			</p>
 
 			<h3>Limits</h3>

@@ -18,17 +18,30 @@
 			<CodeBlock label="En tu terminal" code={site.installCommand} />
 			<p>
 				No hay nada que clonar ni compilar. Encuentra los agentes de programación de esta máquina, muestra
-				lo que cambiaría y pregunta una vez. Luego, para cada uno, registra reasonBoard para todos tus
-				proyectos y autoriza sus herramientas. Después, inicia una sesión nueva en cada agente. Cubre
-				Claude Code, Codex, Cursor, OpenCode, Antigravity CLI, Gemini CLI, Cline CLI y Zed.
+				lo que cambiaría y hace dos preguntas por separado:
+			</p>
+			<ol>
+				<li><strong>¿Registrar reasonBoard</strong> para todos tus proyectos?</li>
+				<li>
+					<strong>¿Autorizar sus herramientas?</strong> Es opcional, y muestra la regla exacta y el archivo
+					de cada agente. Si dices que no, reasonBoard funciona igual, pero el agente puede preguntarte
+					<a href="#allow-tools">antes de cada llamada</a>.
+				</li>
+			</ol>
+			<p>
+				Después, inicia una sesión nueva en cada agente. Cubre Claude Code, Codex, Cursor, OpenCode,
+				Antigravity CLI, Gemini CLI, Cline CLI y Zed.
 			</p>
 			<ul>
 				<li><code>setup codex zed</code> configura solo los agentes que nombres.</li>
 				<li><code>--dry-run</code> muestra los cambios y se detiene.</li>
-				<li><code>--yes</code> no pregunta; útil para scripts.</li>
 				<li>
-					<code>--no-allow</code> solo registra: los agentes siguen preguntando antes de usar cada
-					herramienta.
+					<code>--yes</code> no pregunta; útil para scripts. Solo registra, salvo que agregues
+					<code>--allow</code>.
+				</li>
+				<li><code>--allow</code> también autoriza las herramientas, sin la segunda pregunta.</li>
+				<li>
+					<code>--no-allow</code> no las autoriza y omite la segunda pregunta.
 				</li>
 			</ul>
 
@@ -50,18 +63,28 @@
 				</li>
 			</ul>
 			<p>
-				Compruébalo con <code>claude mcp list</code> (debería decir <code>✔ Connected</code>) y quítalo con
-				<code>claude mcp remove --scope user reasonboard</code>.
+				Compruébalo con <code>claude mcp list</code> (debería decir <code>✔ Connected</code>).
 			</p>
 
-			<h3>Autoriza las herramientas una sola vez</h3>
+			<h3 id="allow-tools">Autoriza las herramientas una sola vez</h3>
 			<p>
 				Muchos clientes preguntan antes de cada llamada a una herramienta MCP, y el agente vuelve a llamar a
 				<code>wait_decision</code> cada 45 segundos mientras lees. El aviso aparece en el cliente, no en la
-				vista, así que el agente parece bloqueado hasta que lo apruebas. <code>setup</code> se encarga de
-				esto; si registraste reasonBoard a mano, ejecuta:
+				vista, así que el agente parece bloqueado hasta que lo apruebas. <code>setup</code> lo
+				ofrece como pregunta opcional; si dijiste que no, o registraste reasonBoard a mano, ejecuta:
 			</p>
 			<CodeBlock label="En tu terminal" code="npx reasonboard allow" />
+
+			<h3 id="uninstall">Desinstalar</h3>
+			<CodeBlock label="En tu terminal" code="npx reasonboard uninstall" />
+			<p>
+				Muestra lo que va a quitar, pregunta y elimina de cada agente el registro de reasonBoard y las
+				reglas que autorizan sus herramientas. Todo lo demás en esos archivos se conserva, igual que los
+				registros de decisiones de tus proyectos. Acepta nombres de agentes, <code>--dry-run</code> y
+				<code>--yes</code>, como <code>setup</code>. No busca registros dentro de un proyecto, como un
+				<code>.mcp.json</code>: esos los quitas tú. Si instalaste el paquete de forma global, ejecuta
+				también <code>npm uninstall -g reasonboard</code>.
+			</p>
 
 			<h3>Variables de entorno</h3>
 			<div class="table-wrap">
@@ -209,15 +232,29 @@
 			<CodeBlock label="In your terminal" code={site.installCommand} />
 			<p>
 				There is nothing to clone or build. It finds the coding agents on this machine, shows what it
-				would change and asks once. Then, for each one, it registers reasonBoard for all your projects
-				and allows its tools. Start a new session in each agent afterwards. It covers Claude Code,
-				Codex, Cursor, OpenCode, Antigravity CLI, Gemini CLI, Cline CLI and Zed.
+				would change and asks two separate questions:
+			</p>
+			<ol>
+				<li><strong>Register reasonBoard</strong> for all your projects?</li>
+				<li>
+					<strong>Allow its tools?</strong> This one is optional, and shows the exact rule and file for
+					each agent. If you say no, reasonBoard works the same, but the agent may ask you
+					<a href="#allow-tools">before each call</a>.
+				</li>
+			</ol>
+			<p>
+				Start a new session in each agent afterwards. It covers Claude Code, Codex, Cursor, OpenCode,
+				Antigravity CLI, Gemini CLI, Cline CLI and Zed.
 			</p>
 			<ul>
 				<li><code>setup codex zed</code> sets up only the agents you name.</li>
 				<li><code>--dry-run</code> shows the changes and stops.</li>
-				<li><code>--yes</code> doesn’t ask, for scripts.</li>
-				<li><code>--no-allow</code> only registers: the agents keep asking before each tool.</li>
+				<li>
+					<code>--yes</code> doesn’t ask, for scripts. It only registers, unless you add
+					<code>--allow</code>.
+				</li>
+				<li><code>--allow</code> allows the tools too, without the second question.</li>
+				<li><code>--no-allow</code> doesn’t allow them, and skips the second question.</li>
 			</ul>
 
 			<h3>Register by hand</h3>
@@ -238,18 +275,28 @@
 				</li>
 			</ul>
 			<p>
-				Check it with <code>claude mcp list</code> (it should say <code>✔ Connected</code>), and remove
-				it with <code>claude mcp remove --scope user reasonboard</code>.
+				Check it with <code>claude mcp list</code> (it should say <code>✔ Connected</code>).
 			</p>
 
-			<h3>Allow the tools once</h3>
+			<h3 id="allow-tools">Allow the tools once</h3>
 			<p>
 				Many clients ask before each MCP tool call, and the agent calls <code>wait_decision</code> again
 				every 45 seconds while you read. The prompt appears in the client, not in the view, so the agent
-				looks stuck until you approve it. <code>setup</code> takes care of this; if you registered
-				reasonBoard by hand, run:
+				looks stuck until you approve it. <code>setup</code> offers this as an optional
+				question; if you said no, or registered reasonBoard by hand, run:
 			</p>
 			<CodeBlock label="In your terminal" code="npx reasonboard allow" />
+
+			<h3 id="uninstall">Uninstall</h3>
+			<CodeBlock label="In your terminal" code="npx reasonboard uninstall" />
+			<p>
+				It shows what it will remove, asks, and takes reasonBoard’s registration and the rules that allow
+				its tools out of each agent. Everything else in those files stays, and so do the decision records
+				in your projects. It takes agent names, <code>--dry-run</code> and <code>--yes</code>, like
+				<code>setup</code>. It doesn’t search for registrations inside a project, such as a
+				<code>.mcp.json</code>: remove those yourself. If you installed the package globally, also run
+				<code>npm uninstall -g reasonboard</code>.
+			</p>
 
 			<h3>Environment variables</h3>
 			<div class="table-wrap">

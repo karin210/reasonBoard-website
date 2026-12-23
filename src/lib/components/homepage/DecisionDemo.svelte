@@ -71,7 +71,7 @@
 					<span class="demo-card-head">
 						<span class="demo-card-name">{option.name}</span>
 						{#if option.id === demoDecision.recommendation.optionId}
-							<span class="tag">{t.recommended}</span>
+							<span class="tag tag-rec">{t.recommended}</span>
 						{/if}
 					</span>
 					<span class="demo-card-summary">{option.summary}</span>
@@ -237,12 +237,13 @@ option: {decidedOption.id}</code></pre>
 	.demo-rec {
 		margin-top: var(--space-s);
 		padding: 0.6rem 0.75rem;
+		border: 1.5px solid var(--color-rec);
 		border-radius: var(--radius-s);
-		background: var(--color-surface-soft);
+		background: var(--color-rec-soft);
 	}
 
 	.demo-rec-label {
-		color: var(--color-muted);
+		color: var(--color-rec-text);
 		font-size: 0.72rem;
 		font-weight: 600;
 	}

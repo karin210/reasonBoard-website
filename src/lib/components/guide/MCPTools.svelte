@@ -104,8 +104,10 @@
 				<div>
 					<dt><code>decided</code></dt>
 					<dd>
-						La opción elegida y cuántos temas de conversación hubo. Si elegiste en el chat, lo indica, con
-						tus motivos si los diste.
+						La opción elegida, tu razón si la diste, cuántos temas de conversación hubo y cómo
+						<a href="#decision-record">documentar la decisión</a> en el proyecto (o que desactivaste el
+						registro). También la indicación de <a href="#before-building">preguntar antes de
+						construir</a>. Si elegiste en el chat, lo indica.
 					</dd>
 				</div>
 				<div>
@@ -257,8 +259,10 @@
 				<div>
 					<dt><code>decided</code></dt>
 					<dd>
-						The chosen option and how many discussion topics were held. A choice made in chat says so,
-						with your reasons if you gave any.
+						The chosen option, your reason if you gave one, how many discussion topics were held, and how
+						to <a href="#decision-record">record the decision</a> in the project (or that you turned the
+						record off). Also the instruction to <a href="#before-building">ask before building</a>. A
+						choice made in chat says so.
 					</dd>
 				</div>
 				<div>

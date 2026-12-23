@@ -198,6 +198,39 @@
 			</div>
 		</div>
 	</div>
+{:else if kind === 'ondemand'}
+	<div class="visual visual-ondemand" aria-hidden="true">
+		<div class="bubble bubble-dev">
+			<code class="pick-key">{t.onDemand.reference}</code>
+			<p>{t.onDemand.question}</p>
+		</div>
+		<div class="picked">
+			<span class="picked-key">#1</span>
+			<table>
+				<thead>
+					<tr>
+						<th>{t.criterion}</th>
+						<th>{t.stay}</th>
+						<th>Jotai</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each t.onDemand.rows as [criterion, stay, jotai], index (criterion)}
+						<tr class={index === t.onDemand.rows.length - 1 ? 'row-new' : ''}>
+							<th scope="row">
+								{criterion}
+								{#if index === t.onDemand.rows.length - 1}
+									<span class="new-tag">{t.onDemand.tag}</span>
+								{/if}
+							</th>
+							<td>{stay}</td>
+							<td>{jotai}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	</div>
 {:else if kind === 'local'}
 	<div class="visual visual-local" aria-hidden="true">
 		<div class="terminal">
@@ -592,6 +625,84 @@
 
 	.bar-worse {
 		background: var(--color-bad);
+	}
+
+	.visual-ondemand {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+
+	.visual-ondemand .bubble-dev {
+		background: var(--color-surface);
+	}
+
+	.visual-ondemand .pick-key {
+		padding: 0;
+		background: none;
+		color: var(--color-primary-text);
+		font-size: 0.72rem;
+	}
+
+	.picked {
+		position: relative;
+		padding: 0.5rem 0.6rem;
+		border: 1.5px dashed var(--color-primary);
+		border-radius: var(--radius-m);
+		background: var(--color-surface);
+	}
+
+	.picked-key {
+		position: absolute;
+		top: -0.65rem;
+		left: 0.6rem;
+		padding: 0 0.4rem;
+		border-radius: var(--radius-xs);
+		background: var(--color-primary);
+		color: var(--color-primary-ink);
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+
+	.picked table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-xs);
+		line-height: 1.4;
+	}
+
+	.picked th,
+	.picked td {
+		padding: 0.45rem 0.4rem;
+		border-bottom: 1px solid var(--color-line);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.picked thead th {
+		color: var(--color-muted);
+		font-size: 0.72rem;
+		font-weight: 500;
+	}
+
+	.picked tbody th {
+		font-weight: 500;
+	}
+
+	.picked .row-new th,
+	.picked .row-new td {
+		border-bottom: 0;
+		background: var(--color-surface-soft);
+	}
+
+	.new-tag {
+		display: inline-block;
+		margin-left: 0.25rem;
+		padding: 0 0.35rem;
+		border: 1px solid var(--color-primary);
+		border-radius: var(--radius-xs);
+		color: var(--color-primary-text);
+		font-size: 0.68rem;
 	}
 
 	.visual-local {

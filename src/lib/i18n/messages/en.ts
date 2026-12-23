@@ -98,7 +98,7 @@ export const en = {
 		fit: 'Weighted fit',
 		sent: 'Decision sent to the agent',
 		again: 'Try again',
-		note: 'The agent receives this as the tool result and continues in the same turn.',
+		note: 'The agent receives this as the tool result. It documents the decision, then asks before changing your project.',
 		yourChoice: 'Your choice',
 		select: 'Select an option',
 		confirm: 'Submit decision'
@@ -121,7 +121,7 @@ export const en = {
 			viewCaption:
 				'**2. The decision opens in your browser.** The real view, with the options, their scores and the agent’s recommendation.',
 			viewAlt:
-				'The reasonBoard decision view: the context, the agent’s recommendation to keep separate repos and generate the client, and two option cards with effort, risk, reversibility, pros, cons and a weighted fit of 89% and 69%.',
+				'The reasonBoard decision view: the context, the agent’s recommendation to keep separate repos and generate the client, and two option cards with effort, risk, reversibility, pros and a weighted fit of 89% and 69%. The bar below has the decision record switch, an optional reason and the choice.',
 			diagramCaption:
 				'**3. You see what would change.** Further down the same page: what the recommended option adds and removes.',
 			diagramAlt:
@@ -150,7 +150,17 @@ export const en = {
 			ask: 'Ask about this option…',
 			chips: ['Minimal re-renders', 'Derived atoms', 'Suspense-ready'],
 			connected: 'connected',
-			localFacts: ['192-bit token', 'in memory', '127.0.0.1 only']
+			localFacts: ['192-bit token', 'in memory', '127.0.0.1 only'],
+			onDemand: {
+				reference: 'Reference: #1',
+				question: 'How would each one affect our tests?',
+				tag: 'New',
+				rows: [
+					['New dependency', 'None', 'jotai'],
+					['Derived totals', 'Manual', 'Derived atoms'],
+					['Testing', 'Reset stores between tests', 'Fresh store per test']
+				]
+			}
 		}
 	},
 	quickStart: {
@@ -163,7 +173,7 @@ export const en = {
 		setup: {
 			title: 'Set up your agents',
 			codeLabel: 'In your terminal',
-			note: 'It finds your coding agents, shows what it would change and asks first. Then it registers reasonBoard for all your projects and allows its tools, so the agent doesn’t ask before every call.'
+			note: 'It finds your coding agents, shows what it would change and asks before registering reasonBoard for all your projects. Allowing its tools, so the agent doesn’t ask before every call, is a separate, optional question.'
 		},
 		ask: {
 			title: 'Ask for a decision',
@@ -177,7 +187,8 @@ export const en = {
 				'**See the changes first.** `npx reasonboard setup --dry-run` shows what it would do and stops.',
 				'**No timeout by default.** The agent waits as long as you need. Set `REASONBOARD_TIMEOUT_MS` to add a limit.',
 				'**Headless machine?** Set `REASONBOARD_NO_OPEN`; the decision URL arrives in the first progress message.',
-				'**Check the connection.** In Claude Code, `claude mcp list` should say `✔ Connected`.'
+				'**Check the connection.** In Claude Code, `claude mcp list` should say `✔ Connected`.',
+				'**Changed your mind?** `npx reasonboard uninstall` takes reasonBoard out of your agents, after asking.'
 			]
 		},
 		agents: {
@@ -219,7 +230,7 @@ export const en = {
 	guide: {
 		seoTitle: 'Guide | reasonBoard',
 		seoDescription:
-			'Learn how to use reasonBoard: option cards, project references, the discussion panel, the context picker, deep dives, the MCP tools, configuration and security.',
+			'Learn how to use reasonBoard: option cards, project references, the discussion panel, the context picker, deep dives, decision records, the MCP tools, configuration and security.',
 		title: 'How to use reasonBoard',
 		lede: 'A practical tour of the page reasonBoard opens in your browser and the tools behind it: how to read the options, open your editor from a reference, ask the agent questions, export a section as an image and finish the decision.',
 		quickStart: 'Quick start',

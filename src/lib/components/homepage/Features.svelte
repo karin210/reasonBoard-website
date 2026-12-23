@@ -83,6 +83,7 @@
 		}
 
 		.feature[data-feature='matrix'],
+		.feature[data-feature='on-demand'],
 		.feature[data-feature='local'] {
 			display: grid;
 			grid-column: 1 / -1;
@@ -90,7 +91,8 @@
 			gap: var(--space-l);
 		}
 
-		.feature[data-feature='matrix'] :global(.visual) {
+		.feature[data-feature='matrix'] :global(.visual),
+		.feature[data-feature='on-demand'] :global(.visual) {
 			max-width: 36rem;
 		}
 	}

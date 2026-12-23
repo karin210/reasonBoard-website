@@ -6,6 +6,7 @@ export type FeatureVisualKind =
 	| 'diagram'
 	| 'discussion'
 	| 'deepdive'
+	| 'ondemand'
 	| 'local';
 
 export interface Feature {
@@ -48,6 +49,12 @@ export const features: Record<Locale, Feature[]> = {
 			body: 'Open any option in its own tab. The agent composes the page from 16 block kinds, such as graphs, metrics, sequences, risks and real files.'
 		},
 		{
+			id: 'on-demand',
+			visual: 'ondemand',
+			title: 'Components on demand',
+			body: 'Missing a chart or a table? Ask for it in the Discussion panel and the agent adds it to the page. You can also extend what is already there: point at a comparison table with the context picker, ask the agent to assess another criterion, and it is added to that table.'
+		},
+		{
 			id: 'local',
 			visual: 'local',
 			title: 'It stays on your machine',
@@ -84,6 +91,12 @@ export const features: Record<Locale, Feature[]> = {
 			visual: 'deepdive',
 			title: 'Análisis a fondo por opción',
 			body: 'Abre cualquier opción en su propia pestaña. El agente compone la página con 16 tipos de bloque, como grafos, métricas, secuencias, riesgos y archivos reales.'
+		},
+		{
+			id: 'on-demand',
+			visual: 'ondemand',
+			title: 'Componentes a pedido',
+			body: '¿Falta un gráfico o una tabla? Pídelo en el panel de conversación y el agente lo agrega a la página. También puedes ampliar lo que ya está: señala una tabla comparativa con el selector de contexto, pide que evalúe otro criterio y se agrega a esa misma tabla.'
 		},
 		{
 			id: 'local',

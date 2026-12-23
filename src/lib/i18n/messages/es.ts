@@ -100,7 +100,7 @@ export const es: Messages = {
 		fit: 'Ajuste ponderado',
 		sent: 'Decisión enviada al agente',
 		again: 'Probar de nuevo',
-		note: 'El agente recibe esto como resultado de la herramienta y continúa en el mismo turno.',
+		note: 'El agente recibe esto como resultado de la herramienta y documenta la decisión; después pregunta antes de cambiar tu proyecto.',
 		yourChoice: 'Tu elección',
 		select: 'Selecciona una opción',
 		confirm: 'Enviar decisión'
@@ -124,7 +124,7 @@ export const es: Messages = {
 			viewCaption:
 				'**2. La decisión se abre en tu navegador.** La vista real, con las opciones, sus puntuaciones y la recomendación del agente.',
 			viewAlt:
-				'La vista de decisión de reasonBoard: el contexto, la recomendación del agente de mantener repos separados y generar el cliente, y dos tarjetas de opciones con esfuerzo, riesgo, reversibilidad, ventajas, desventajas y un ajuste ponderado de 89% y 69%.',
+				'La vista de decisión de reasonBoard: el contexto, la recomendación del agente de mantener repos separados y generar el cliente, y dos tarjetas de opciones con esfuerzo, riesgo, reversibilidad, ventajas y un ajuste ponderado de 89% y 69%. En la barra de abajo están el interruptor para documentar la decisión, una razón opcional y la elección.',
 			diagramCaption:
 				'**3. Ves qué cambiaría.** Más abajo en la misma página: lo que agrega y elimina la opción recomendada.',
 			diagramAlt:
@@ -153,7 +153,17 @@ export const es: Messages = {
 			ask: 'Pregunta sobre esta opción…',
 			chips: ['Mínimos re-renders', 'Átomos derivados', 'Listo para Suspense'],
 			connected: 'conectado',
-			localFacts: ['token de 192 bits', 'en memoria', 'solo 127.0.0.1']
+			localFacts: ['token de 192 bits', 'en memoria', 'solo 127.0.0.1'],
+			onDemand: {
+				reference: 'Reference: #1',
+				question: '¿Cómo afectaría cada una a nuestras pruebas?',
+				tag: 'New',
+				rows: [
+					['Dependencia nueva', 'Ninguna', 'jotai'],
+					['Totales derivados', 'Manuales', 'Átomos derivados'],
+					['Pruebas', 'Reiniciar los stores entre pruebas', 'Un store nuevo por prueba']
+				]
+			}
 		}
 	},
 	quickStart: {
@@ -166,7 +176,7 @@ export const es: Messages = {
 		setup: {
 			title: 'Configura tus agentes',
 			codeLabel: 'En tu terminal',
-			note: 'Encuentra tus agentes de programación, muestra lo que cambiaría y pregunta antes. Luego registra reasonBoard para todos tus proyectos y autoriza sus herramientas, para que el agente no pregunte antes de cada llamada.'
+			note: 'Encuentra tus agentes de programación, muestra lo que cambiaría y pregunta antes de registrar reasonBoard para todos tus proyectos. Autorizar sus herramientas, para que el agente no pregunte antes de cada llamada, es una pregunta aparte y opcional.'
 		},
 		ask: {
 			title: 'Pide una decisión',
@@ -180,7 +190,8 @@ export const es: Messages = {
 				'**Mira los cambios primero.** `npx reasonboard setup --dry-run` muestra lo que haría y se detiene.',
 				'**Sin tiempo límite por defecto.** El agente espera todo lo que necesites. Define `REASONBOARD_TIMEOUT_MS` para agregar un límite.',
 				'**¿Una máquina sin pantalla?** Define `REASONBOARD_NO_OPEN`; la URL de la decisión llega en el primer mensaje de progreso.',
-				'**Comprueba la conexión.** En Claude Code, `claude mcp list` debería decir `✔ Connected`.'
+				'**Comprueba la conexión.** En Claude Code, `claude mcp list` debería decir `✔ Connected`.',
+				'**¿Cambiaste de idea?** `npx reasonboard uninstall` quita reasonBoard de tus agentes, después de preguntar.'
 			]
 		},
 		agents: {
@@ -222,7 +233,7 @@ export const es: Messages = {
 	guide: {
 		seoTitle: 'Guía | reasonBoard',
 		seoDescription:
-			'Aprende a usar reasonBoard: tarjetas de opciones, referencias del proyecto, panel de conversación, selector de contexto, análisis a fondo, herramientas MCP, configuración y seguridad.',
+			'Aprende a usar reasonBoard: tarjetas de opciones, referencias del proyecto, panel de conversación, selector de contexto, análisis a fondo, registros de decisiones, herramientas MCP, configuración y seguridad.',
 		title: 'Cómo usar reasonBoard',
 		lede: 'Un recorrido práctico por la página que reasonBoard abre en tu navegador y las herramientas que hay detrás: cómo leer las opciones, abrir tu editor desde una referencia, hacerle preguntas al agente, exportar una sección como imagen y cerrar la decisión.',
 		quickStart: 'Inicio rápido',

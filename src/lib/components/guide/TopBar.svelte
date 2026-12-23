@@ -26,7 +26,7 @@
 				<li>
 					<strong>Agent not responding · check its terminal</strong> (ámbar): debería haber llamado de
 					nuevo y no lo hizo. Puede que su cliente esté pidiendo tu aprobación; mira
-					<a href="#configuration">cómo autorizar las herramientas una sola vez</a>.
+					<a href="#allow-tools">cómo autorizar las herramientas una sola vez</a>.
 				</li>
 				<li>
 					<strong>Decided · you can close this tab</strong> (o <strong>Stopped</strong>,
@@ -47,19 +47,6 @@
 				detecta el editor cuando Claude Code se ejecuta en su terminal;
 				<code>REASONBOARD_EDITOR</code> tiene prioridad sobre la detección, y el selector tiene prioridad
 				sobre <code>REASONBOARD_EDITOR</code> hasta que se reinicie el servidor MCP.
-			</p>
-
-			<h3 id="stop-task">Stop task: termina la tarea completa</h3>
-			<p>
-				<strong>Stop task</strong> le indica al agente que deje de trabajar en toda la tarea, no solo en
-				esta decisión. Requiere dos clics: el primero pone el botón en rojo y cambia su texto a
-				<strong>Click again to stop</strong>; si cambias de idea, vuelve solo a su estado normal después
-				de 4 segundos.
-			</p>
-			<p>
-				Cuando confirmas, la llamada en espera del agente devuelve <code>stopped</code>: no hacer los
-				cambios, no reintentar, terminar el turno. La página muestra un aviso que explica lo que pasó y los
-				controles de decisión desaparecen. La conversación se puede seguir leyendo.
 			</p>
 		</div>
 	{:else}
@@ -83,7 +70,7 @@
 				<li>
 					<strong>Agent not responding · check its terminal</strong> (amber): it should have called
 					again and didn’t. Its client may be asking for your approval; see
-					<a href="#configuration">how to allow the tools once</a>.
+					<a href="#allow-tools">how to allow the tools once</a>.
 				</li>
 				<li>
 					<strong>Decided · you can close this tab</strong> (or <strong>Stopped</strong>,
@@ -102,19 +89,6 @@
 				as one arrives — a file a deep dive lists, an answer that mentions a path. reasonBoard detects the
 				editor when Claude Code runs in its terminal; <code>REASONBOARD_EDITOR</code> overrides detection, and
 				the picker overrides <code>REASONBOARD_EDITOR</code> until the MCP server restarts.
-			</p>
-
-			<h3 id="stop-task">Stop task: end the whole task</h3>
-			<p>
-				<strong>Stop task</strong> tells the agent to stop working on the whole task, not just this
-				decision. It takes two clicks: the first turns the button red and changes its label to
-				<strong>Click again to stop</strong>, and it resets by itself after 4 seconds if you change your
-				mind.
-			</p>
-			<p>
-				Once you confirm, the agent’s waiting call returns <code>stopped</code>: do not make the changes,
-				do not retry, end the turn. The page shows a banner explaining what happened and the decision
-				controls disappear. The discussion stays readable.
 			</p>
 		</div>
 	{/if}

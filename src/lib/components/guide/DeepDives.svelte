@@ -209,7 +209,8 @@
 			<p>
 				La <a href="#decision-bar">barra de decisión</a> es la misma que en la página de decisión, así que
 				puedes confirmar desde aquí. <strong>Choose this option</strong>, debajo de las etiquetas, elige la
-				opción de este análisis a fondo, y la elección te sigue entre pestañas.
+				opción de este análisis a fondo. La elección, tu razón y <strong>Record decision</strong> te siguen
+				entre pestañas.
 			</p>
 
 			<h3>Ciclo de vida</h3>
@@ -415,7 +416,8 @@
 			<p>
 				The <a href="#decision-bar">decision bar</a> is the same as on the decision page, so you can
 				confirm from here. <strong>Choose this option</strong>, under the badges, picks the option this
-				deep dive is about, and the choice follows you between tabs.
+				deep dive is about. The choice, your reason and <strong>Record decision</strong> follow you
+				between tabs.
 			</p>
 
 			<h3>Lifecycle</h3>

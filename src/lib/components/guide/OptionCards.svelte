@@ -26,7 +26,7 @@
 						<strong>Nombre y resumen</strong>: qué es la opción y qué significa elegirla en la práctica.
 					</li>
 					<li>
-						<strong>Etiquetas</strong>: <em>Recommended</em> para la que recomienda el agente, y
+						<strong>Etiquetas</strong>: <em>Recommended</em>, en azul, para la que recomienda el agente, y
 						<em>New</em> o <em>Updated</em> cuando el agente la revisó durante la conversación.
 					</li>
 					<li>
@@ -50,7 +50,8 @@
 				</ul>
 
 				<p>
-					La recomendación del agente es solo una etiqueta en la tarjeta; nunca viene preseleccionada.
+					La recomendación del agente, con sus motivos, aparece en un recuadro azul junto al contexto, y
+					como etiqueta en su tarjeta. Nunca viene preseleccionada.
 					Solo tu clic elige una opción.
 				</p>
 			{:else}
@@ -68,7 +69,7 @@
 						practice.
 					</li>
 					<li>
-						<strong>Tags</strong> — <em>Recommended</em> for the agent’s pick, and <em>New</em> or
+						<strong>Tags</strong> — <em>Recommended</em>, in blue, for the agent’s pick, and <em>New</em> or
 						<em>Updated</em> when the agent revised it during the discussion.
 					</li>
 					<li>
@@ -90,8 +91,8 @@
 				</ul>
 
 				<p>
-					The agent’s recommendation is only a tag on the card; it is never preselected. Only your
-					click chooses an option.
+					The agent’s recommendation, with its reasons, is a blue callout next to the context, and a tag
+					on its card. It is never preselected. Only your click chooses an option.
 				</p>
 			{/if}
 		</div>
@@ -101,7 +102,7 @@
 			<div class="card-sample-body" aria-hidden="true">
 				<div class="card-sample-head">
 					<h3>{sample.name}</h3>
-					<span class="tag">Recommended</span>
+					<span class="tag tag-rec">Recommended</span>
 				</div>
 				<p class="card-sample-summary">{sample.summary}</p>
 				<div class="card-sample-badges">

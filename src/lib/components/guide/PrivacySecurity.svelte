@@ -120,12 +120,14 @@
 			<h3>Los ajustes de tus agentes</h3>
 			<ul>
 				<li>
-					<code>reasonboard setup</code> y <code>reasonboard allow</code> editan los ajustes de tus agentes
-					de programación, solo cuando escribes el comando. <code>setup</code> muestra los cambios y
-					pregunta antes; ninguna herramienta puede activarlo.
+					<code>reasonboard setup</code>, <code>reasonboard allow</code> y
+					<code>reasonboard uninstall</code> editan los ajustes de tus agentes de programación, solo cuando
+					escribes el comando. <code>setup</code> y <code>uninstall</code> muestran los cambios y preguntan
+					antes; ninguna herramienta puede activarlos.
 				</li>
 				<li>
-					La regla que agregan nombra las herramientas de reasonBoard y nada más. Un archivo de ajustes que
+					La regla que autoriza las herramientas es opcional: <code>setup</code> la pregunta aparte, y
+					<code>--yes</code> por sí solo no la agrega. Nombra las herramientas de reasonBoard y nada más. Un archivo de ajustes que
 					no se puede interpretar se deja como está.
 				</li>
 			</ul>
@@ -277,12 +279,14 @@
 			<h3>Your agents’ settings</h3>
 			<ul>
 				<li>
-					<code>reasonboard setup</code> and <code>reasonboard allow</code> edit your coding agents’
-					settings, only when you type the command. <code>setup</code> shows the changes and asks first;
-					no tool can trigger it.
+					<code>reasonboard setup</code>, <code>reasonboard allow</code> and
+					<code>reasonboard uninstall</code> edit your coding agents’ settings, only when you type the
+					command. <code>setup</code> and <code>uninstall</code> show the changes and ask first; no tool can
+					trigger them.
 				</li>
 				<li>
-					The rule they add names reasonBoard’s tools and nothing else. A settings file that doesn’t
+					The rule that allows the tools is optional: <code>setup</code> asks about it separately, and
+					<code>--yes</code> alone doesn’t add it. It names reasonBoard’s tools and nothing else. A settings file that doesn’t
 					parse is left as it is.
 				</li>
 			</ul>

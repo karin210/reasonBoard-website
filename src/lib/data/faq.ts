@@ -36,13 +36,19 @@ export const faqItems: Record<Locale, FaqItem[]> = {
 			id: 'adr',
 			question: 'Does reasonBoard write an ADR?',
 			answer:
-				'Not yet. Your choice comes back to the agent as the tool result. Structured output and ADR generation are planned.'
+				'Your agent does. Once you choose, reasonBoard tells it to document the decision in your project, following the conventions you already have, or as a Markdown file in docs/ if there are none. If you add why you chose it, the agent develops your reason. Turn off Record decision in the bar if you don’t want a record. reasonBoard itself writes no files in your project.'
 		},
 		{
 			id: 'npm',
 			question: 'Is reasonBoard published on npm?',
 			answer:
 				'Yes, as a public beta: the package is reasonboard. Run npx reasonboard setup to register it with your coding agents; there is nothing to clone or build. The tools and settings may still change between versions.'
+		},
+		{
+			id: 'uninstall',
+			question: 'How do I uninstall it?',
+			answer:
+				'Run npx reasonboard uninstall. It shows what it will remove, asks, and takes reasonBoard’s registration and the rules that allow its tools out of each agent. Everything else in those settings stays, and so do the decision records in your projects.'
 		},
 		{
 			id: 'areas',
@@ -87,12 +93,17 @@ export const faqItems: Record<Locale, FaqItem[]> = {
 		{
 			id: 'adr',
 			question: '¿reasonBoard escribe un ADR?',
-			answer: 'Todavía no. Tu elección le llega al agente como resultado de la herramienta. La salida estructurada y la generación de ADR están planeadas.'
+			answer: 'Lo escribe tu agente. Cuando eliges, reasonBoard le indica que documente la decisión en tu proyecto, según las convenciones que ya tengas, o en un archivo Markdown en docs/ si no hay ninguna. Si agregas por qué la elegiste, el agente desarrolla tu razón. Desactiva Record decision en la barra si no quieres un registro. reasonBoard no escribe archivos en tu proyecto.'
 		},
 		{
 			id: 'npm',
 			question: '¿reasonBoard está publicado en npm?',
 			answer: 'Sí, como beta pública: el paquete se llama reasonboard. Ejecuta npx reasonboard setup para registrarlo con tus agentes de programación; no hay nada que clonar ni compilar. Las herramientas y los ajustes todavía pueden cambiar entre versiones.'
+		},
+		{
+			id: 'uninstall',
+			question: '¿Cómo lo desinstalo?',
+			answer: 'Ejecuta npx reasonboard uninstall. Muestra lo que va a quitar, pregunta y elimina de cada agente el registro de reasonBoard y las reglas que autorizan sus herramientas. Todo lo demás en esos ajustes se conserva, igual que los registros de decisiones de tus proyectos.'
 		},
 		{
 			id: 'areas',
